@@ -8,6 +8,7 @@ export type Painting = {
   thumbHeight: number;
   fullWidth: number;
   fullHeight: number;
+  fit?: "contain";
 };
 
 export const paintings: Painting[] = [
@@ -32,6 +33,7 @@ export const paintings: Painting[] = [
     thumbHeight: 450,
     fullWidth: 1600,
     fullHeight: 1200,
+    fit: "contain",
   },
   {
     id: "flowers-make-us-girl-2",

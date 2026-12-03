@@ -1,7 +1,7 @@
 export const site = {
   name: "Yuling (Phoebe) Lin",
   email: "yulinglin@protonmail.com",
-  location: "Norwest, NSW",
+  location: "Sydney",
   url: "https://summerflowerling.github.io",
   cvPath: "/Yuling-Phoebe-Lin-CV.pdf",
   linkedin: "https://www.linkedin.com/in/yuling-lin/",

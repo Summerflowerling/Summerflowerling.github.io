@@ -8,13 +8,13 @@ export function Hero() {
       <h1>I build AI products, with a particular love of edtech.</h1>
       <p className={styles.lead}>
         I’m Yuling (Phoebe) Lin, a full-stack software engineer in Sydney. I love building AI
-        products end to end — from the interface to a validated model pipeline — and education is
+        products end to end, from the interface to a validated model pipeline, and education is
         the work I care about most. I’m the founder of Linka, an AI review tool for private
         English teachers, now deployed to production and piloted with students. Just before that I
         built BakesFriend, an AI recipe customisation platform of my own.
       </p>
       <p className={styles.meta}>
-        <span>Norwest, NSW</span>
+        <span>Sydney</span>
         <span>English · Mandarin · Japanese</span>
         <span>TypeScript, React, Next.js, Node.js</span>
       </p>
@@ -26,11 +26,11 @@ export function Hero() {
           {site.email}
         </a>
       </div>
-      <div className={`${styles.sticker} ${styles.hello}`} aria-hidden="true">
-        hello.txt
+      <div className={`${styles.slot} ${styles.hello}`} aria-hidden="true">
+        <span className={styles.sticker}>hello.txt</span>
       </div>
-      <div className={`${styles.sticker} ${styles.star}`} aria-hidden="true">
-        ★
+      <div className={`${styles.slot} ${styles.star}`} aria-hidden="true">
+        <span className={styles.sticker}>★</span>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import type { CaseStudyContent, Shot } from "../content/types";
+import type { CaseSection, CaseStudyContent, Shot } from "../content/types";
+import { useReveal } from "../hooks/useReveal";
 import styles from "./CaseStudy.module.css";
 
 function Frame({ shot, priority = false }: { shot: Shot; priority?: boolean }) {
@@ -41,6 +42,56 @@ function TitleBar({ filename }: { filename: string }) {
   );
 }
 
+function Credit({ credit }: { credit: NonNullable<CaseStudyContent["credit"]> }) {
+  const ref = useReveal<HTMLElement>();
+
+  return (
+    <aside ref={ref} className={`reveal ${styles.credit}`}>
+      <h2>{credit.heading}</h2>
+      {credit.paragraphs.map((paragraph) => (
+        <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+      ))}
+    </aside>
+  );
+}
+
+function ProseSection({ section }: { section: CaseSection }) {
+  const ref = useReveal<HTMLElement>();
+
+  return (
+    <section ref={ref} className="reveal">
+      <h2>{section.heading}</h2>
+      {section.paragraphs?.map((paragraph) => (
+        <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+      ))}
+      {section.bullets ? (
+        <ul>
+          {section.bullets.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      ) : null}
+      {section.steps ? (
+        <ol>
+          {section.steps.map((step) => (
+            <li key={step.title}>
+              <strong>{step.title}. </strong>
+              {step.text}
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {section.shots ? (
+        <div className={styles.shots}>
+          {section.shots.map((shot) => (
+            <Frame key={shot.label} shot={shot} />
+          ))}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
 export function CaseStudy({ study }: { study: CaseStudyContent }) {
   return (
     <article className="wrap">
@@ -75,45 +126,9 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
       </header>
       <div className={styles.prose}>
         {study.sections.map((section) => (
-          <section key={section.heading}>
-            <h2>{section.heading}</h2>
-            {section.paragraphs?.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-            ))}
-            {section.bullets ? (
-              <ul>
-                {section.bullets.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            ) : null}
-            {section.steps ? (
-              <ol>
-                {section.steps.map((step) => (
-                  <li key={step.title}>
-                    <strong>{step.title}. </strong>
-                    {step.text}
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            {section.shots ? (
-              <div className={styles.shots}>
-                {section.shots.map((shot) => (
-                  <Frame key={shot.label} shot={shot} />
-                ))}
-              </div>
-            ) : null}
-          </section>
+          <ProseSection key={section.heading} section={section} />
         ))}
-        {study.credit ? (
-          <aside className={styles.credit}>
-            <h2>{study.credit.heading}</h2>
-            {study.credit.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-            ))}
-          </aside>
-        ) : null}
+        {study.credit ? <Credit credit={study.credit} /> : null}
       </div>
       <p className={styles.footerLinks}>
         <Link to="/#work">← Back to the work</Link>

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { paintings } from "../content/paintings";
+import { useReveal } from "../hooks/useReveal";
 import styles from "./GallerySection.module.css";
 
 export function GallerySection() {
@@ -7,6 +8,7 @@ export function GallerySection() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const painting = active === null ? null : paintings[active];
+  const sectionRef = useReveal<HTMLElement>();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -23,7 +25,7 @@ export function GallerySection() {
   }
 
   return (
-    <section className={`wrap ${styles.section}`} id="gallery">
+    <section ref={sectionRef} className={`wrap reveal ${styles.section}`} id="gallery">
       <div className={styles.head}>
         <h2>On the side, I paint</h2>
         <p>watercolour</p>
@@ -38,6 +40,7 @@ export function GallerySection() {
               <img
                 src={item.thumb}
                 alt={item.alt}
+                className={item.fit === "contain" ? styles.contain : undefined}
                 width={item.thumbWidth}
                 height={item.thumbHeight}
                 loading="lazy"

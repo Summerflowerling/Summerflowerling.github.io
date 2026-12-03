@@ -1,4 +1,4 @@
-# Yuling (Phoebe) Lin — portfolio
+# Yuling (Phoebe) Lin, portfolio
 
 Personal site for Yuling (Phoebe) Lin, a full-stack software engineer in Sydney who builds AI products, with a particular love of edtech.
 
@@ -18,7 +18,7 @@ This repository is the source. It deploys to GitHub Pages from the `gh-pages` br
 
 | URL | Page |
 | --- | --- |
-| `/` | Home: hero, work (newest first), experience, watercolours, contact |
+| `/` | Home: hero, work, experience, watercolours, contact |
 | `/linka` | Linka case study |
 | `/bakesfriend` | BakesFriend case study |
 

@@ -13,7 +13,7 @@ export const bakesfriend: CaseStudyContent = {
     { text: "React · TypeScript · Vite · Supabase · Deno" },
   ],
   hero: {
-    filename: "bakesfriend.app — preview",
+    filename: "bakesfriend.app · preview",
     src: "/img/work/bakesfriend-landing.webp",
     alt: "BakesFriend landing page. The headline reads “You decide the taste. We handle the adjustments.” Sample controls show sweetness at 4 of 10 and a moist, tender texture.",
     label: "Public site",
@@ -25,14 +25,14 @@ export const bakesfriend: CaseStudyContent = {
     {
       heading: "The problem",
       paragraphs: [
-        "A written recipe assumes one diet, one sweetness and one tin size. Changing it — vegan, less sugar, a different texture, a smaller batch — usually means guessing. The guess is easy to get wrong: a vegan muffin that still lists milk, or a quantity that does not survive a change of units.",
+        "A written recipe assumes one diet, one sweetness and one tin size. Changing it (vegan, less sugar, a different texture, a smaller batch) usually means guessing. The guess is easy to get wrong: a vegan muffin that still lists milk, or a quantity that does not survive a change of units.",
         "I wanted the baker to choose the constraints, and the system to return a recipe that still reads like something you could shop for.",
       ],
     },
     {
       heading: "What I built",
       paragraphs: [
-        "BakesFriend covers 12 dessert types. A five-step wizard collects the choices: diet, sugar type, sweetness, texture and portion. The interface is localised in 5 languages — English, French, Japanese, Korean and Traditional Chinese — with lazy-loaded translations and a cache so a language is not downloaded twice.",
+        "BakesFriend covers 12 dessert types. A five-step wizard collects the choices: diet, sugar type, sweetness, texture and portion. The interface is localised in 5 languages (English, French, Japanese, Korean and Traditional Chinese), with lazy-loaded translations and a cache so a language is not downloaded twice.",
         "Usage is tiered. There is a free daily allowance. One attempt is reserved before the model is called, and refunded if the provider fails or the output cannot be used. The public try page replays recipes that were generated earlier by the same prompt pipeline. It does not call the backend, and it says so on the page.",
         "The app is a React, TypeScript and Vite single-page app, hosted on Vercel. Server state sits in TanStack Query. A small Zustand store holds interface state. Sign-in is Google, through Supabase Auth, using PKCE in the browser so the one-time code can only be exchanged by the browser that started the request.",
       ],
@@ -101,7 +101,7 @@ export const bakesfriend: CaseStudyContent = {
       heading: "What the database is allowed to do",
       paragraphs: [
         "Postgres holds the quota and the usage log. Row-Level Security is on the tables. A signed-in client can read their own usage row and cannot write it. Quota functions run only as the service role.",
-        "That split is deliberate. An earlier policy covered every command, so a signed-in session could reset its own usage row and step past the free limit — and each extra recipe is a paid model call. The replacement policy allows only a read, and the table grants are reduced to select as a second layer. Writes go through the edge function.",
+        "That split is deliberate. An earlier policy covered every command, so a signed-in session could reset its own usage row and step past the free limit, and each extra recipe is a paid model call. The replacement policy allows only a read, and the table grants are reduced to select as a second layer. Writes go through the edge function.",
       ],
     },
     {
