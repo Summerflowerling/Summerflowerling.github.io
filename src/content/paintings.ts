@@ -36,7 +36,7 @@ export const paintings: Painting[] = [
   },
   {
     id: "flowers-make-us-girl-2",
-    title: "Flowers Make Us Girl-2",
+    title: "Flowers Make Us Girl 2",
     alt: "Watercolour of a girl with a sunflower",
     thumb: "/img/paintings/flowers-make-us-girl-2-600.webp",
     full: "/img/paintings/flowers-make-us-girl-2-1600.webp",

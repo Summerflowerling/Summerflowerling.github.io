@@ -8,7 +8,7 @@ export function NotFoundPage() {
     <div className={`wrap ${styles.page}`}>
       <Seo meta={routeSeo.notFound} />
       <h1>This page is not here.</h1>
-      <p>The address does not match a page on this site.</p>
+      <p>There’s no page at that address.</p>
       <p>
         <Link to="/">← Back home</Link>
       </p>

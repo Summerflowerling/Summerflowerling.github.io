@@ -4,11 +4,11 @@ import { site } from "./site";
 export const bakesfriend: CaseStudyContent = {
   filename: "bakesfriend.app / case-study",
   eyebrow: "Case study · Feb 2026 – Jul 2026",
-  title: "BakesFriend, a recipe tuned to the baker.",
-  deck: "I built BakesFriend as software engineer and product owner after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the exact ingredients, and I wanted help to tune a cake to the way I like it. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves.",
+  title: "BakesFriend, recipes tuned to the baker.",
+  deck: "I built BakesFriend as a software engineer and product owner after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the exact ingredients, and I wanted a way to adjust a recipe to how I like it. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves.",
   meta: [
     { text: "Software Engineer & Product Owner" },
-    { text: "Sydney, Australia" },
+    { text: "Sydney" },
     { text: "bakesfriend.com", href: site.bakesfriend },
     { text: "React · TypeScript · Vite · Supabase · Deno" },
   ],
@@ -25,15 +25,15 @@ export const bakesfriend: CaseStudyContent = {
     {
       heading: "The problem",
       paragraphs: [
-        "I wanted to remake a gluten-free banana cake I had eaten. I could still remember the texture, but not the exact ingredients, and I wished something could tune a cake to the way I like it, with the kind of ingredients I already cook with.",
-        "A written recipe usually assumes one diet, one sweetness and one tin size. Changing it (vegan, less sugar, a different texture, a smaller batch) often means guessing. The guess is easy to get wrong: a vegan muffin that still lists milk, or a quantity that does not survive a change of units. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves. It still reads like something you could shop for.",
+        "I could remember that cake’s texture, not its ingredients, and I wished something could adjust a recipe to the way I like it, with the kind of ingredients I already bake with.",
+        "A written recipe usually assumes one diet, one sweetness and one tin size. Changing it (vegan, less sugar, a different texture, a smaller batch) often means guessing. The guess is easy to get wrong: a vegan muffin that still lists milk, or amounts that go wrong when you convert units. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves. The result is a recipe with a shopping list you can actually use.",
       ],
     },
     {
       heading: "What I built",
       paragraphs: [
         "BakesFriend covers 12 dessert types. A five-step wizard collects the choices: diet, sugar type, sweetness, texture and portion. The interface is localised in 5 languages (English, French, Japanese, Korean and Traditional Chinese), with lazy-loaded translations and a cache so a language is not downloaded twice.",
-        "Usage is tiered. There is a free daily allowance. One attempt is reserved before the model is called, and refunded if the provider fails or the output cannot be used. The public try page replays recipes that were generated earlier by the same prompt pipeline. It does not call the backend, and it says so on the page.",
+        "Usage is tiered. There is a free daily allowance. One attempt is reserved before the model is called, and refunded if the provider fails or the output cannot be used. The public try page shows recipes that were generated earlier by the same prompt pipeline. It does not call the backend, and it says so on the page.",
         "The app is a React, TypeScript and Vite single-page app, hosted on Vercel. Server state sits in TanStack Query. A small Zustand store holds interface state. Sign-in is Google, through Supabase Auth, using PKCE in the browser so the one-time code can only be exchanged by the browser that started the request.",
       ],
       shots: [
@@ -64,12 +64,12 @@ export const bakesfriend: CaseStudyContent = {
     {
       heading: "One request, end to end",
       paragraphs: [
-        "A generation is a short, strict sequence. The paid call does not happen until the request is known to be allowed.",
+        "Each recipe request follows a short, strict sequence. The paid call does not happen until the request is known to be allowed.",
       ],
       steps: [
         {
           title: "Verify the token",
-          text: "The access token is checked against the project’s public keys, and the issuer, before the body is read. Anonymous sessions are rejected.",
+          text: "The access token is checked against the project’s public keys and issuer before the body is read. Anonymous sessions are rejected.",
         },
         {
           title: "Validate the body",
@@ -85,11 +85,11 @@ export const bakesfriend: CaseStudyContent = {
         },
         {
           title: "Validate, and repair once",
-          text: "Output that misses the recipe schema gets one repair turn. It does not get a loop.",
+          text: "Output that misses the recipe schema gets one repair turn. It does not go into a retry loop.",
         },
         {
           title: "Respond, or refund",
-          text: "A usable recipe is returned. If nothing usable came back, the reserved attempt is refunded: always when the provider fails, and within a daily cap when the output is invalid. A prompt that keeps failing validation cannot become unlimited calls.",
+          text: "A usable recipe is returned. If nothing usable came back, the reserved attempt is refunded: always when the provider fails, and within a daily cap when the output is invalid. A prompt that keeps failing validation cannot be used to make unlimited calls.",
         },
         {
           title: "Log the cost",
@@ -101,7 +101,7 @@ export const bakesfriend: CaseStudyContent = {
       heading: "Who can change a usage quota",
       paragraphs: [
         "Postgres holds the quota and the usage log. Row-Level Security is on the tables. A signed-in client can read their own usage row and cannot write it. Quota functions run only as the service role.",
-        "An earlier policy covered every command, so a signed-in session could reset its own usage row and step past the free limit, and each extra recipe is a paid model call. The replacement policy allows only a read, and the table grants are reduced to select as a second layer. Writes go through the edge function.",
+        "An earlier policy covered every command, so a signed-in session could reset its own usage row and get past the free limit. That mattered, because each extra recipe is a paid model call. The replacement policy allows reads only, and the table grants are reduced to select as a second layer. Writes go through the edge function.",
       ],
     },
     {
@@ -121,7 +121,7 @@ export const bakesfriend: CaseStudyContent = {
     {
       heading: "Outcome",
       paragraphs: [
-        "The site is live. The model is called only from the server. The evaluation suite caught a vegan recipe that still listed milk. The try page shows the adjustments with recipes prepared in advance, so looking at the product does not spend a model call.",
+        "The site is live. The model is called only from the server. The evaluation suite caught a vegan recipe that still listed milk. The try page shows the adjustments using recipes prepared in advance, so browsing the product doesn’t trigger a model call.",
       ],
     },
   ],

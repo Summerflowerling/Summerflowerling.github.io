@@ -11,14 +11,14 @@ export const routeSeo = {
   home: {
     title: "Yuling (Phoebe) Lin · Software Engineer",
     description:
-      "Software Engineer in Sydney. I turn first-hand problems into products, and I care most about education. I founded Linka, now in production and piloted with students. Previously BakesFriend, Auggie AI and MobileDrive.",
+      "Software Engineer in Sydney. I turn problems I know first-hand into products, and education is the field I care about most. I founded Linka, now in production and piloted with students. Previously BakesFriend, Auggie AI and MobileDrive.",
     path: "/",
     ogType: "website",
   },
   linka: {
     title: "Linka, case study · Yuling (Phoebe) Lin",
     description:
-      "A review tool I built for my own classes, now in production and piloted with students. Teachers turn a lesson into short, spaced practice. Students review on a phone, without another account.",
+      "A review tool I built for my own classes, now in production and piloted with students. Teachers turn a lesson into short, spaced practice. Students review on their phones, without creating an account.",
     path: "/linka",
     ogType: "article",
   },
@@ -31,7 +31,7 @@ export const routeSeo = {
   },
   notFound: {
     title: "Page not found · Yuling (Phoebe) Lin",
-    description: "That page is not on this site. Back to Yuling (Phoebe) Lin’s portfolio.",
+    description: "There’s no page at that address. This is Yuling (Phoebe) Lin’s portfolio.",
     path: "",
     ogType: "website",
   },
