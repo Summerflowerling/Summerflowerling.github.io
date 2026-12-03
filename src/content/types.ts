@@ -2,6 +2,8 @@ export type Shot = {
   src?: string;
   alt: string;
   label: string;
+  caption?: string;
+  frame?: "phone";
   width?: number;
   height?: number;
   position?: "top" | "center";
@@ -13,6 +15,7 @@ export type CaseSection = {
   bullets?: string[];
   steps?: { title: string; text: string }[];
   shots?: Shot[];
+  shotsLayout?: "stack";
 };
 
 export type CaseStudyContent = {

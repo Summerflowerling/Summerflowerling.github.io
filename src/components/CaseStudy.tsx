@@ -3,27 +3,50 @@ import type { CaseSection, CaseStudyContent, Shot } from "../content/types";
 import { useReveal } from "../hooks/useReveal";
 import styles from "./CaseStudy.module.css";
 
+function ShotImage({ shot, priority = false }: { shot: Shot; priority?: boolean }) {
+  if (!shot.src) {
+    return (
+      <div className={styles.placeholder}>
+        Screenshot to come
+        <br />
+        {shot.label}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={shot.src}
+      alt={shot.alt}
+      width={shot.width}
+      height={shot.height}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
+      decoding="async"
+    />
+  );
+}
+
 function Frame({ shot, priority = false }: { shot: Shot; priority?: boolean }) {
   const top = shot.position === "top";
+
+  if (shot.caption) {
+    return (
+      <figure className={styles.figure}>
+        <div className={shot.frame === "phone" ? styles.device : `${styles.shot} ${styles.filled}`}>
+          <ShotImage shot={shot} priority={priority} />
+        </div>
+        <figcaption>
+          <span className={styles.kicker}>{shot.label}</span>
+          <p>{shot.caption}</p>
+        </figcaption>
+      </figure>
+    );
+  }
+
   return (
     <div className={top ? `${styles.shot} ${styles.top}` : styles.shot}>
-      {shot.src ? (
-        <img
-          src={shot.src}
-          alt={shot.alt}
-          width={shot.width}
-          height={shot.height}
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : "auto"}
-          decoding="async"
-        />
-      ) : (
-        <div className={styles.placeholder}>
-          Screenshot to come
-          <br />
-          {shot.label}
-        </div>
-      )}
+      <ShotImage shot={shot} priority={priority} />
       <span className={styles.label}>{shot.src ? shot.label : "Screenshot"}</span>
     </div>
   );
@@ -82,7 +105,7 @@ function ProseSection({ section }: { section: CaseSection }) {
         </ol>
       ) : null}
       {section.shots ? (
-        <div className={styles.shots}>
+        <div className={section.shotsLayout === "stack" ? `${styles.shots} ${styles.stack}` : styles.shots}>
           {section.shots.map((shot) => (
             <Frame key={shot.label} shot={shot} />
           ))}

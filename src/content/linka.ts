@@ -33,15 +33,28 @@ export const linka: CaseStudyContent = {
       paragraphs: [
         "Linka is a teacher authoring tool plus a mobile-first student PWA. Teachers paste lesson content. An AI draft of vocabulary and phrases appears. The teacher edits that draft, then publishes. Students open a link and review with spaced repetition (FSRS), without creating an account.",
         "Account-free student access uses single-use binding tokens, HttpOnly device credentials, and teacher-controlled revocation. Pages are server-rendered, with Server Actions, and the app is hosted on Vercel. Multi-tenant isolation has shipped: each teacher has their own organisation by default.",
+        "The screens in this case study are in Traditional Chinese, because Linka is built for Mandarin-speaking learners.",
       ],
+      shotsLayout: "stack",
       shots: [
         {
           label: "Teacher authoring",
-          alt: "Placeholder for a teacher-authoring screenshot. A real frame from the signed-in product is still to come.",
+          caption:
+            "Teachers paste the lesson they already taught, and Linka drafts the review for them to edit.",
+          src: "/img/work/linka-authoring.webp",
+          width: 1440,
+          height: 804,
+          alt: "Linka teacher screen in Traditional Chinese. Step 1 of creating a review, with lesson material for Unit 6, My Weekend Trip, pasted in, including the sentence “She bought a souvenir for her brother.”",
         },
         {
           label: "Student review",
-          alt: "Placeholder for a student-review screenshot. A real frame from the signed-in product is still to come.",
+          caption:
+            "Practice uses sentences from the actual lesson, with audio for the word and the whole sentence.",
+          frame: "phone",
+          src: "/img/work/linka-review.webp",
+          width: 569,
+          height: 1000,
+          alt: "Linka student review on a phone, in Traditional Chinese. A fill-in-the-blank uses the class sentence “She bought a souvenir for her brother.” Buttons play the word and the whole sentence, and a path shows progress.",
         },
       ],
     },
@@ -67,14 +80,23 @@ export const linka: CaseStudyContent = {
         "The shipped flow is slimmer. Before activation, only a location confirmation remains. Questions about the teacher’s situation now sit on an in-app feedback page, after activation. Each later step has one optional question, asking whether the flow is easy to use, with feedback in real time.",
         "I have not measured a completion-rate change, so I will not claim that the redesign improved sign-up. It did make the first session shorter, and it moved research questions out of the way of starting work.",
       ],
+      shotsLayout: "stack",
       shots: [
         {
           label: "Sign-up, before activation",
-          alt: "Placeholder for the sign-up screen before activation. A real frame is still to come.",
+          caption: "Early access starts with a short eligibility check, before the account is activated.",
+          src: "/img/work/linka-signup.webp",
+          width: 1440,
+          height: 804,
+          alt: "Linka early-access sign-up in Traditional Chinese. It asks whether the teacher lives in Taiwan or elsewhere, and whether their students are in Taiwan, before the account continues.",
         },
         {
           label: "In-app feedback",
-          alt: "Placeholder for the in-app feedback screen. A real frame is still to come.",
+          caption: "Teachers can score each step and leave a note. This screen is the demo account, Alice.",
+          src: "/img/work/linka-feedback.webp",
+          width: 1440,
+          height: 804,
+          alt: "Linka feedback page in Traditional Chinese, signed in as the demo teacher Alice. Rating rows cover creating a review, checking and publishing, the student device, student practice, and lesson notes, with a comment box underneath.",
         },
       ],
     },
