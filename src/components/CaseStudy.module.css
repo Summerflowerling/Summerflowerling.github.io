@@ -142,11 +142,37 @@
   background: var(--white);
 }
 
+.shot.plain {
+  display: block;
+  min-height: 0;
+  border: none;
+  background: transparent;
+}
+
+.shot.plain img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: unset;
+  object-fit: contain;
+}
+
+.heroCaption {
+  max-width: 860px;
+  margin: 0 0 8px;
+}
+
+.heroCaption p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
 .shot.filled img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: auto;
+  aspect-ratio: unset;
   object-fit: contain;
 }
 

@@ -28,7 +28,7 @@ export function WindowCard({ card }: Props) {
             height={card.image.height}
             loading="lazy"
           />
-          <span className={styles.label}>Public site</span>
+          <span className={styles.label}>{card.image.label ?? "Public site"}</span>
         </div>
         <h4 className={styles.title}>{card.title}</h4>
         <p className={styles.meta}>{card.meta}</p>

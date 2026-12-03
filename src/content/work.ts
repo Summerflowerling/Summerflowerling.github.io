@@ -13,11 +13,12 @@ export type WindowCardData = {
   copy: string;
   chips: string[];
   warm?: boolean;
-  image: {
+    image: {
     src: string;
     alt: string;
     width: number;
     height: number;
+    label?: string;
   };
   caseStudy: { to: string; label: string };
   live: { href: string; label: string };
@@ -38,10 +39,11 @@ export const chapters: Chapter[] = [
       copy: "A review tool I built for my own classes, so prep would take less time and practice would feel less like homework. Teachers paste a lesson, edit a draft, and publish. Students review on their phone with spaced repetition, without another account. Built with Next.js, React, TypeScript and PostgreSQL, with row-level security. In production, and piloted with students.",
       chips: ["Next.js", "React", "PostgreSQL", "RLS", "Playwright"],
       image: {
-        src: "/img/work/linka-public.webp",
-        alt: "Linka public site: the share image for a review tool for private English teachers. The headline says the lesson should continue after class.",
+        src: "/img/work/linka-garden-card.webp",
+        alt: "Linka student garden at night, in Traditional Chinese. Words grow as potted plants around a cottage, with a black cat on the path and the moon above.",
         width: 1200,
-        height: 630,
+        height: 675,
+        label: "Student garden",
       },
       caseStudy: { to: "/linka", label: "Read the case study" },
       live: { href: "https://www.linkaclass.com/", label: "linkaclass.com" },

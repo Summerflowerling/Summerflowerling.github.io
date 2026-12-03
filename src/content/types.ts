@@ -4,6 +4,7 @@ export type Shot = {
   label: string;
   caption?: string;
   frame?: "phone";
+  fit?: "natural";
   width?: number;
   height?: number;
   position?: "top" | "center";

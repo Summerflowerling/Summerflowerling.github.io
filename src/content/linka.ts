@@ -13,12 +13,15 @@ export const linka: CaseStudyContent = {
     { text: "Next.js · React · TypeScript · Supabase · Vercel" },
   ],
   hero: {
-    filename: "linka.app · preview",
-    src: "/img/work/linka-public.webp",
-    alt: "Linka public site share image. A headline in Chinese says each lesson should continue after class, with the English line “Less admin. More teaching. More learning.”",
-    label: "Public site",
-    width: 1200,
-    height: 630,
+    filename: "linka.app · garden",
+    src: "/img/work/linka-garden.webp",
+    alt: "Linka student garden at night, in Traditional Chinese. Each word is a potted plant. A cottage and the moon sit above the beds, and a black cat offers a challenge.",
+    label: "Student garden",
+    caption:
+      "Each word a student learns grows as a plant in their garden. Today’s review is framed as watering it.",
+    fit: "natural",
+    width: 949,
+    height: 1000,
   },
   sections: [
     {
@@ -55,6 +58,33 @@ export const linka: CaseStudyContent = {
           width: 569,
           height: 1000,
           alt: "Linka student review on a phone, in Traditional Chinese. A fill-in-the-blank uses the class sentence “She bought a souvenir for her brother.” Buttons play the word and the whole sentence, and a path shows progress.",
+        },
+      ],
+    },
+    {
+      heading: "What a student sees",
+      paragraphs: [
+        "A student’s words live in a garden, and each one is a plant. Opening a plant shows that word. A seed pack turns the same lesson into a short sorting game.",
+      ],
+      shots: [
+        {
+          label: "Word card",
+          caption:
+            "Tap a plant to see how well that word is remembered, and add stickers to change how it gets practised.",
+          frame: "phone",
+          src: "/img/work/linka-word-card.webp",
+          width: 561,
+          height: 997,
+          alt: "Linka word card on a phone, in Traditional Chinese, opened from a plant. The word is curious, marked in full bloom, with practice stickers and a choice of pots. The garden stays behind the card.",
+        },
+        {
+          label: "Seed sorting",
+          caption: "A sorting mini-game: hear a word, then drop the seed into the jar with its meaning.",
+          frame: "phone",
+          src: "/img/work/linka-seeds.webp",
+          width: 563,
+          height: 994,
+          alt: "Linka seed-pack game on a phone, in Traditional Chinese, for Unit 6, a weekend trip. Students listen to a word and drop the seed into the jar with the matching Chinese meaning. One jar is labelled scenery.",
         },
       ],
     },

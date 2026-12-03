@@ -14,12 +14,16 @@ function ShotImage({ shot, priority = false }: { shot: Shot; priority?: boolean 
     );
   }
 
+  const reserve =
+    shot.width && shot.height && (shot.fit === "natural" || shot.caption || shot.frame === "phone");
+
   return (
     <img
       src={shot.src}
       alt={shot.alt}
       width={shot.width}
       height={shot.height}
+      style={reserve ? { aspectRatio: `${shot.width} / ${shot.height}` } : undefined}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
@@ -29,13 +33,24 @@ function ShotImage({ shot, priority = false }: { shot: Shot; priority?: boolean 
 
 function Frame({ shot, priority = false }: { shot: Shot; priority?: boolean }) {
   const top = shot.position === "top";
+  const natural = shot.fit === "natural";
 
-  if (shot.caption) {
+  if (shot.caption || natural) {
+    const media = (
+      <div
+        className={
+          shot.frame === "phone" ? styles.device : natural ? `${styles.shot} ${styles.plain}` : `${styles.shot} ${styles.filled}`
+        }
+      >
+        <ShotImage shot={shot} priority={priority} />
+      </div>
+    );
+
+    if (!shot.caption) return media;
+
     return (
       <figure className={styles.figure}>
-        <div className={shot.frame === "phone" ? styles.device : `${styles.shot} ${styles.filled}`}>
-          <ShotImage shot={shot} priority={priority} />
-        </div>
+        {media}
         <figcaption>
           <span className={styles.kicker}>{shot.label}</span>
           <p>{shot.caption}</p>
@@ -143,9 +158,17 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
         <div className={styles.window}>
           <TitleBar filename={study.hero.filename} />
           <div className={styles.shotWrap}>
-            <Frame shot={study.hero} priority />
+            <Frame shot={{ ...study.hero, caption: undefined }} priority />
           </div>
         </div>
+        {study.hero.caption ? (
+          <figure className={styles.heroCaption}>
+            <figcaption>
+              <span className={styles.kicker}>{study.hero.label}</span>
+              <p>{study.hero.caption}</p>
+            </figcaption>
+          </figure>
+        ) : null}
       </header>
       <div className={styles.prose}>
         {study.sections.map((section) => (
