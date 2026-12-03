@@ -2,10 +2,10 @@ import type { CaseStudyContent } from "./types";
 import { site } from "./site";
 
 export const linka: CaseStudyContent = {
-  filename: "linka.app / case-study",
+  filename: "linkaclass.com / case-study",
   eyebrow: "Case study · Jul 2026 – Present",
   title: "Linka, the review tool I built for my own classes.",
-  deck: "I founded Linka, working as a full-stack engineer, because putting together review work for my students was taking too much of my time, and because I wanted them to enjoy the practice. It is a tool for private English teachers: they turn today’s materials into short, spaced reviews, and can see what is still shaky before the next class.",
+  deck: "I built Linka because preparing review exercises after English lessons took too much time, and I wanted my students to enjoy practising. It is a tool for private English teachers. Teachers turn lesson materials into short exercises that students revisit over time. Before the next lesson, teachers can see which words and phrases students are still struggling with.",
   meta: [
     { text: "Founder & Full-Stack Engineer" },
     { text: "Sydney" },
@@ -13,12 +13,12 @@ export const linka: CaseStudyContent = {
     { text: "Next.js · React · TypeScript · Supabase · Vercel" },
   ],
   hero: {
-    filename: "linka.app · garden",
+    filename: "linkaclass.com · garden",
     src: "/img/work/linka-garden.webp",
     alt: "Linka student garden at night, in Traditional Chinese. Each word is a potted plant. A cottage and the moon sit above the beds, and a black cat offers a challenge.",
     label: "Student garden",
     caption:
-      "Each word a student learns becomes a plant in their garden, and today’s review is how they water it.",
+      "Each word a student learns becomes a plant in their garden. Students water their plants by completing their daily review.",
     fit: "natural",
     width: 949,
     height: 1000,
@@ -34,7 +34,7 @@ export const linka: CaseStudyContent = {
     {
       heading: "What I built",
       paragraphs: [
-        "Linka is a teacher authoring tool plus a mobile-first student PWA. Teachers paste lesson content. An AI draft of vocabulary and phrases appears. The teacher edits that draft, then publishes. Students open a link and review with spaced repetition (FSRS). They do not need an account.",
+        "Linka is a teacher authoring tool plus a mobile-first student PWA. Teachers paste lesson content. Linka uses AI to draft a vocabulary and phrase list from the lesson. The teacher reviews and edits it before publishing. Students open a link and review with spaced repetition (FSRS). They do not need an account.",
         "Account-free student access uses single-use binding tokens, HttpOnly device credentials, and teacher-controlled revocation. Pages are server-rendered, with Server Actions, and the app is hosted on Vercel. Multi-tenant isolation is in place: each teacher has their own organisation by default.",
         "The screens in this case study are in Traditional Chinese, because Linka is built for Mandarin-speaking learners.",
       ],
@@ -104,11 +104,11 @@ export const linka: CaseStudyContent = {
       ],
     },
     {
-      heading: "A quieter sign-up",
+      heading: "Simplifying teacher sign-up",
       paragraphs: [
         "Early on, I saw people enter an email address at sign-up and then stop. I thought the remaining questions were asking too much, too soon.",
         "The live flow is shorter. Before activation, the only question left is a location check. Questions about the teacher’s situation now sit on an in-app feedback page, after activation. Each step after that has one optional question about whether it was easy to use, which teachers can answer as they go.",
-        "I have not measured whether more people finish signing up, so I won’t claim the redesign helped. It did make the first session shorter, and it moved the research questions out of the way so teachers can start sooner.",
+        "I have not measured whether more people finish signing up, so I won’t claim the redesign helped. Teachers now answer fewer questions before activating their accounts. The remaining questions are available in the app after sign-up.",
       ],
       shotsLayout: "stack",
       shots: [
@@ -140,7 +140,7 @@ export const linka: CaseStudyContent = {
   credit: {
     heading: "A note on credit",
     paragraphs: [
-      "I founded Linka in July 2026 and remain the founder and full-stack engineer. A collaborator joined the project later. It was not a solo effort the whole way through.",
+      "I founded Linka in July 2026 and continue to develop it as a full-stack engineer. A collaborator joined later in the project.",
     ],
   },
   liveHref: site.linka,

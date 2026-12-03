@@ -11,7 +11,7 @@ export const routeSeo = {
   home: {
     title: "Yuling (Phoebe) Lin · Software Engineer",
     description:
-      "Software Engineer in Sydney. I turn problems I know first-hand into products, and education is the field I care about most. I founded Linka, now in production and piloted with students. Previously BakesFriend, Auggie AI and MobileDrive.",
+      "Software Engineer in Sydney, with full working rights. I build and ship software for problems I have faced myself, and I care most about tools for teachers and students. I founded Linka, now in production and piloted with students. Previously BakesFriend, Auggie AI and MobileDrive.",
     path: "/",
     ogType: "website",
   },

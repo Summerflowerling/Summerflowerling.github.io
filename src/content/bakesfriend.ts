@@ -2,10 +2,10 @@ import type { CaseStudyContent } from "./types";
 import { site } from "./site";
 
 export const bakesfriend: CaseStudyContent = {
-  filename: "bakesfriend.app / case-study",
+  filename: "bakesfriend.com / case-study",
   eyebrow: "Case study · Feb 2026 – Jul 2026",
   title: "BakesFriend, recipes tuned to the baker.",
-  deck: "I built BakesFriend as a software engineer and product owner after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the exact ingredients, and I wanted a way to adjust a recipe to how I like it. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves.",
+  deck: "I designed and built BakesFriend after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the exact ingredients, and I wanted a way to adjust a recipe to how I like it. BakesFriend adjusts dessert recipes to the baker’s diet, sugar type, sweetness, texture and portion size, so there’s no need to adapt one yourself.",
   meta: [
     { text: "Software Engineer & Product Owner" },
     { text: "Sydney" },
@@ -13,7 +13,7 @@ export const bakesfriend: CaseStudyContent = {
     { text: "React · TypeScript · Vite · Supabase · Deno" },
   ],
   hero: {
-    filename: "bakesfriend.app · preview",
+    filename: "bakesfriend.com · preview",
     src: "/img/work/bakesfriend-landing.webp",
     alt: "BakesFriend landing page. The headline reads “You decide the taste. We handle the adjustments.” Sample controls show sweetness at 4 of 10 and a moist, tender texture.",
     label: "Public site",
@@ -26,7 +26,7 @@ export const bakesfriend: CaseStudyContent = {
       heading: "The problem",
       paragraphs: [
         "I could remember that cake’s texture, not its ingredients, and I wished something could adjust a recipe to the way I like it, with the kind of ingredients I already bake with.",
-        "A written recipe usually assumes one diet, one sweetness and one tin size. Changing it (vegan, less sugar, a different texture, a smaller batch) often means guessing. The guess is easy to get wrong: a vegan muffin that still lists milk, or amounts that go wrong when you convert units. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves. The result is a recipe with a shopping list you can actually use.",
+        "A written recipe usually assumes one diet, one sweetness and one tin size. Changing it (vegan, less sugar, a different texture, a smaller batch) often means guessing. The guess is easy to get wrong: a vegan muffin that still lists milk, or an ingredient amount that is wrong after a unit conversion. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves. The result is a recipe with a shopping list you can actually use.",
       ],
     },
     {
@@ -34,7 +34,7 @@ export const bakesfriend: CaseStudyContent = {
       paragraphs: [
         "BakesFriend covers 12 dessert types. A five-step wizard collects the choices: diet, sugar type, sweetness, texture and portion. The interface is localised in 5 languages (English, French, Japanese, Korean and Traditional Chinese), with lazy-loaded translations and a cache so a language is not downloaded twice.",
         "Usage is tiered. There is a free daily allowance. One attempt is reserved before the model is called, and refunded if the provider fails or the output cannot be used. The public try page shows recipes that were generated earlier by the same prompt pipeline. It does not call the backend, and it says so on the page.",
-        "The app is a React, TypeScript and Vite single-page app, hosted on Vercel. Server state sits in TanStack Query. A small Zustand store holds interface state. Sign-in is Google, through Supabase Auth, using PKCE in the browser so the one-time code can only be exchanged by the browser that started the request.",
+        "The app is a React, TypeScript and Vite single-page app, hosted on Vercel. Server state sits in TanStack Query. A small Zustand store holds interface state. Users sign in with Google through Supabase Auth, using PKCE in the browser so the one-time code can only be exchanged by the browser that started the request.",
       ],
       shots: [
         {
@@ -58,13 +58,13 @@ export const bakesfriend: CaseStudyContent = {
       heading: "The model pipeline",
       paragraphs: [
         "The browser never calls the model. A Deno edge function checks the token before it reads the body, then builds the prompt on the server from the choices and a fixed recipe catalogue. The client sends choices, not a prompt. Which model runs, and at what temperature, is decided on the server. The model is Grok, from xAI.",
-        "The reply has to match a Zod schema. If it does not, the model gets one repair turn, with the validation errors. Prompts are versioned, so a later change can be compared with the run that produced an earlier recipe. Quantities go through rule-based unit conversion, rather than another guess from the model.",
+        "If the response fails schema validation, the server sends the validation errors back to the model and retries once. It does not retry in a loop. Prompts are versioned, so a later change can be compared with the run that produced an earlier recipe. Quantities go through rule-based unit conversion, rather than another guess from the model.",
       ],
     },
     {
       heading: "One request, end to end",
       paragraphs: [
-        "Each recipe request follows a short, strict sequence. The paid call does not happen until the request is known to be allowed.",
+        "Before calling the model, the server verifies the user, validates the request and reserves one attempt from their daily allowance.",
       ],
       steps: [
         {
@@ -85,7 +85,7 @@ export const bakesfriend: CaseStudyContent = {
         },
         {
           title: "Validate, and repair once",
-          text: "Output that misses the recipe schema gets one repair turn. It does not go into a retry loop.",
+          text: "If the response fails schema validation, the server sends the validation errors back to the model and retries once. It does not retry in a loop.",
         },
         {
           title: "Respond, or refund",
@@ -121,7 +121,7 @@ export const bakesfriend: CaseStudyContent = {
     {
       heading: "Outcome",
       paragraphs: [
-        "The site is live. The model is called only from the server. The evaluation suite caught a vegan recipe that still listed milk. The try page shows the adjustments using recipes prepared in advance, so browsing the product doesn’t trigger a model call.",
+        "The site is live. The model is called only from the server. The evaluation suite caught a vegan recipe that still listed milk. The try page shows the adjustments using recipes prepared in advance, so visitors can try the demo without triggering a new model call.",
       ],
     },
   ],

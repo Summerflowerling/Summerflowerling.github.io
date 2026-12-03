@@ -30,13 +30,13 @@ export const chapters: Chapter[] = [
     when: "Sydney · Jul 2026 – Present",
     title: "I built Linka for my own classes",
     paragraphs: [
-      "I started Linka in July 2026 because putting together review work for my students was taking too much time, and I wanted that practice to feel fun rather than like a chore. Teachers paste the lesson they have already taught. An AI draft of vocabulary and phrases appears. The teacher edits it, then publishes. Students review on their phones with spaced repetition, without creating an account. It is live, and students have already piloted it. A collaborator joined the project later.",
+      "I started Linka in July 2026 because preparing review exercises after my lessons was taking too much time, and I wanted that practice to feel like fun rather than a chore. Teachers paste the lesson they have already taught. Linka uses AI to draft a vocabulary and phrase list; the teacher edits it, then publishes. Students review on a phone, without creating an account, and revisit the material over time. The product is in production and has been piloted with students. A collaborator joined later.",
     ],
     card: {
-      filename: "linka.app",
+      filename: "linkaclass.com",
       title: "Linka",
       meta: "Founder & Full-Stack Engineer · Jul 2026 – Present",
-      copy: "A review tool I built for my own classes, so prep would take less time and practice would feel less like homework. Teachers paste a lesson, edit a draft, and publish. The phone review uses spaced repetition, and students do not create an account. Built with Next.js, React, TypeScript and PostgreSQL, with row-level security.",
+      copy: "A review tool I built for my own classes, so I could spend less time preparing review exercises and so practice would feel less like homework. Teachers paste a lesson, edit an AI draft, and publish. Students review on their phone over time, without creating an account. Built with Next.js, React, TypeScript and PostgreSQL, with row-level security. In production, and piloted with students.",
       chips: ["Next.js", "React", "PostgreSQL", "RLS", "Playwright"],
       image: {
         src: "/img/work/linka-garden-card.webp",
@@ -53,13 +53,13 @@ export const chapters: Chapter[] = [
     when: "Sydney · Feb 2026 – Jul 2026",
     title: "BakesFriend started with a banana cake I wanted to remake",
     paragraphs: [
-      "As a software engineer and product owner, I designed and shipped BakesFriend after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the exact ingredients, and I wanted a way to adjust a recipe to how I like it. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves.",
+      "I designed and shipped BakesFriend after I tried to remake a gluten-free banana cake I had eaten, and remembered the texture but not the exact ingredients. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, with an ingredient list they can shop from.",
     ],
     card: {
-      filename: "bakesfriend.app",
+      filename: "bakesfriend.com",
       title: "BakesFriend",
       meta: "Software Engineer & Product Owner · Feb 2026 – Jul 2026",
-      copy: "I could remember the texture of a gluten-free banana cake, but not the ingredients, and I wanted a way to adjust a recipe to my taste. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves. Built with React, TypeScript and Vite, with a model pipeline checked by a 49-case evaluation harness (146 of 147 checks passed).",
+      copy: "A recipe customisation app: you set diet, sugar, sweetness, texture and portion, and get a recipe with an ingredient list you can shop from. Built with React, TypeScript and Vite. The model pipeline is checked by a 49-case evaluation harness (146 of 147 checks passed).",
       chips: ["React", "TypeScript", "Vite", "Supabase", "Zod"],
       warm: true,
       image: {
@@ -83,7 +83,7 @@ export const chapters: Chapter[] = [
     when: "Taipei · Feb 2022 – Jul 2024",
     title: "Software engineer at MobileDrive",
     paragraphs: [
-      "At MobileDrive (Stellantis Foxconn), I led the front-end of a React Native smart-cockpit infotainment app, on a two-engineer team reporting to a technical lead. I mentored a fellow developer on React Native and CSS. I also worked on a greenfield React Native app that integrated with at-home testing hardware, as one of three core engineers, alongside a technical lead. Every project had partners in product, QA, design and back end. I maintained more than 80% automated test coverage using TDD. Neither application formally launched.",
+      "At MobileDrive (Stellantis Foxconn), I led the front end of a React Native smart-cockpit infotainment app, on a two-engineer team reporting to a technical lead. I mentored a fellow developer on React Native and CSS. I also worked on a greenfield React Native app that integrated with at-home testing hardware, as one of three core engineers, alongside a technical lead. Neither application formally launched. Every project had partners in product, QA, design and back end. I used test-driven development and maintained automated test coverage above 80%.",
     ],
   },
   {
@@ -98,7 +98,7 @@ export const chapters: Chapter[] = [
     when: "Before 2022",
     title: "Before I became an engineer",
     paragraphs: [
-      "Before I wrote software for a living, I taught English for more than ten years. That is why education matters to me in this work: I have been the person who had to put together review practice after class, and I know how easily it becomes a chore. From February 2017 to February 2022 I volunteered with Lifeline in Kaohsiung. I studied English and Japanese at Wenzao Ursuline University of Languages, and later completed a Front End Web Developer Nanodegree with Udacity.",
+      "Before I wrote software for a living, I taught English for more than ten years. That is why education matters to me in this work: I have been the teacher who had to put together review exercises after class, and I know how easily that work becomes a chore. From February 2017 to February 2022 I volunteered with Lifeline in Kaohsiung. I studied English and Japanese at Wenzao Ursuline University of Languages, and later completed a Front End Web Developer Nanodegree with Udacity.",
     ],
   },
 ];
@@ -110,7 +110,7 @@ export const engineeringRoles = [
     when: "Jul 2026 – Present",
   },
   {
-    role: "Software Engineer & Product Owner",
+    role: "Independent project",
     org: "BakesFriend · Sydney",
     when: "Feb 2026 – Jul 2026",
   },
