@@ -1,34 +1,60 @@
-# My Portfolio
+# Yuling (Phoebe) Lin, portfolio
 
-This is my personal portfolio and art gallery — a place where I showcase both my watercolor paintings and my frontend engineering work. Think of it as a mix of creative expression and technical playground.
+Personal site for Yuling (Phoebe) Lin, a software engineer in Sydney who turns first-hand problems into products, with a particular love of education.
 
-👉 [Check it out here](https://summerflowerling.github.io/)
+Live site: [summerflowerling.github.io](https://summerflowerling.github.io/)
 
-## Tech Stack
+This repository is the source. It deploys to GitHub Pages from the `gh-pages` branch. Do not treat a pull request as a deploy.
 
-- React
-- TypeScript
-- React Router DOM
+## Stack
+
+- React, TypeScript, Vite
 - CSS Modules
-- Google Fonts
+- React Router (`BrowserRouter`)
+- Self-hosted fonts: Fraunces, DM Sans, DM Mono (Font A)
+- Colour: dusty peach (Palette B), light theme only
 
-## My Design Process
+## Pages
 
-I didn’t just throw code together — I wanted the site to feel like _me_. Here’s how I approached it:
+| URL | Page |
+| --- | --- |
+| `/` | Home: hero, work, experience, watercolours, contact |
+| `/linka` | Linka case study |
+| `/bakesfriend` | BakesFriend case study |
 
-1. **Inspiration Hunt**: Started with Pinterest for layout ideas and color palettes that felt right.
-2. **Trend Check**: Googled 2025 web design trends and explored a bunch of aesthetic websites. Glassmorphism and scroll-triggered animations instantly caught my attention — clean, modern, and fun to implement.
-3. **Build + Refine**: Picked the elements I liked and made them work together, always balancing looks with usability.
-4. **Dark Mode**: I also added dark mode — because sometimes our eyes deserve a coffee break too.
+The production build writes real `index.html` files for `/`, `/linka` and `/bakesfriend`, plus `404.html`, so a refresh on GitHub Pages does not depend on the hash. `vite.config.ts` injects a title, description and Open Graph tags into each file.
 
-## What’s Next
+## Local development
 
-This project is still evolving. Here’s what I’m planning:
+```bash
+npm install
+npm run dev
+npm run lint
+npm run build
+npm run preview
+```
 
-- Add micro-animations when navigating between sections (instead of just scrolling).
-- Write unit tests (because good design also deserves reliable code).
+`npm run build` type-checks, then builds. Open the preview and load `/`, `/linka` and `/bakesfriend` directly, including a refresh.
 
-## Credits
+## Deploy
 
-- **Icons:** Icons made by [Pixel perfect](https://www.flaticon.com/authors/pixel-perfect) from [www.flaticon.com](https://www.flaticon.com/).
-- **Fonts:** Google Fonts ([Prata](https://fonts.google.com/specimen/Prata), [Cormorant Infant](https://fonts.google.com/specimen/Cormorant+Infant), [Tangerine](https://fonts.google.com/specimen/Tangerine)).
+GitHub Actions (`.github/workflows/ci.yml`) lints, type-checks and builds on pull requests. A push to `main` publishes `dist/` to the `gh-pages` branch. GitHub Pages should stay set to deploy from that branch.
+
+`npm run deploy` remains a manual escape hatch (`gh-pages -d dist`). It is not required once Actions is green.
+
+## Copy
+
+Public sentences come from the approved portfolio copy and from confirmed facts. Do not add teacher or student counts, usage metrics, or traction. BakesFriend has no real users. Linka is credited to “a collaborator”, never by name. There is no phone number and no Instagram link on the site.
+
+The downloadable CV is `public/Yuling-Phoebe-Lin-CV.pdf`. Regenerate it from `scripts/cv.html` with headless Chrome if the source wording changes:
+
+```bash
+google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+  --virtual-time-budget=15000 \
+  --print-to-pdf=public/Yuling-Phoebe-Lin-CV.pdf \
+  scripts/cv.html
+```
+
+## What changed from the previous site
+
+The old About / books / dark-mode loop is gone. The home page is a newest-first timeline (Linka, BakesFriend, Auggie AI, MobileDrive, First Code Academy, then a short background note), with retro window-cards for the two case studies and the watercolour gallery kept.

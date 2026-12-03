@@ -1,167 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- Performance and caching hints -->
-    <meta http-equiv="cache-control" content="public, max-age=31536000" />
     <meta name="theme-color" content="#f5f3f0" />
-
-    <title>Yuling's Portfolio</title>
-
-    <!-- Preload critical fonts for immediate availability -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Preload only the most critical font (Prata - body font) -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Prata&display=swap"
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- route-meta:start -->
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Yuling (Phoebe) Lin · Software Engineer</title>
+    <meta
+      name="description"
+      content="Software Engineer in Sydney. I turn first-hand problems into products, and I care most about education. I founded Linka, now in production and piloted with students. Previously BakesFriend, Auggie AI and MobileDrive."
     />
-
-    <!-- Load critical font immediately -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Prata&display=swap"
+    <link rel="canonical" href="https://summerflowerling.github.io/" />
+    <meta property="og:title" content="Yuling (Phoebe) Lin · Software Engineer" />
+    <meta
+      property="og:description"
+      content="Software Engineer in Sydney. I turn first-hand problems into products, and I care most about education. I founded Linka, now in production and piloted with students. Previously BakesFriend, Auggie AI and MobileDrive."
     />
-
-    <!-- Non-blocking font loading for secondary fonts -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@300;400;500;600;700&display=swap"
-      media="print"
-      onload="this.media='all'"
+    <meta property="og:url" content="https://summerflowerling.github.io/" />
+    <meta property="og:image" content="https://summerflowerling.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Yuling (Phoebe) Lin · Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Software Engineer in Sydney. I turn first-hand problems into products, and I care most about education. I founded Linka, now in production and piloted with students. Previously BakesFriend, Auggie AI and MobileDrive."
     />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-
-    <!-- Fallback for browsers that don't support preload -->
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Prata&display=swap"
-      />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@300;400;500;600;700&display=swap"
-      />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
-      />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap"
-      />
-    </noscript>
-
-    <!-- DNS prefetch for faster font loading -->
-    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
-
-    <!-- Preload only the hero image (first visible image) -->
-    <link rel="preload" as="image" href="/img/myselfFilter.JPG" />
-
-    <!-- Performance hint for LCP -->
-    <style>
-      /* Critical CSS for immediate rendering */
-      #root {
-        min-height: 100vh;
-        display: block;
-      }
-
-      /* Immediate text styling to ensure LCP candidacy */
-      .story-first-sentence {
-        font-size: 1.6rem !important;
-        display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-      }
-
-      /* Prevent layout shifts */
-      body {
-        margin: 0;
-        line-height: 1.6;
-        font-family: 'Prata', 'Times New Roman', Times, serif;
-        background-color: #f5f3f0;
-        padding-top: 7rem;
-        font-display: swap;
-      }
-
-      /* Critical header styles to prevent CLS */
-      .header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 5rem;
-        z-index: 1000;
-        background: rgba(245, 243, 240, 0.95);
-        backdrop-filter: blur(10px);
-      }
-    </style>
+    <meta name="twitter:image" content="https://summerflowerling.github.io/og.png" />
+    <!-- route-meta:end -->
   </head>
   <body>
     <noscript>
-      <div
-        style="
-          padding: 2rem;
-          font-size: 1.2rem;
-          text-align: center;
-          font-family: Times, serif;
-        "
-      >
-        Welcome to Yuling's Portfolio - Frontend Developer & Engineer
+      <div style="padding: 2rem; font-family: Georgia, serif; max-width: 40rem; margin: 0 auto">
+        <p>Yuling (Phoebe) Lin. I design and ship the tools I once needed myself.</p>
+        <p>
+          <a href="mailto:yulinglin@protonmail.com">yulinglin@protonmail.com</a>
+        </p>
       </div>
     </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-
-    <!-- Performance Monitoring Script -->
-    <script>
-      if ('PerformanceObserver' in window) {
-        // Monitor LCP
-        new PerformanceObserver((entryList) => {
-          for (const entry of entryList.getEntries()) {
-            console.log('LCP:', {
-              element: entry.element,
-              size: entry.size,
-              loadTime: entry.loadTime,
-              renderTime: entry.renderTime,
-              startTime: entry.startTime,
-            });
-          }
-        }).observe({ entryTypes: ['largest-contentful-paint'] });
-
-        // Monitor CLS
-        new PerformanceObserver((entryList) => {
-          for (const entry of entryList.getEntries()) {
-            if (!entry.hadRecentInput) {
-              console.log('CLS:', entry.value);
-            }
-          }
-        }).observe({ entryTypes: ['layout-shift'] });
-
-        // Monitor FID
-        new PerformanceObserver((entryList) => {
-          for (const entry of entryList.getEntries()) {
-            console.log('FID:', entry.processingStart - entry.startTime);
-          }
-        }).observe({ entryTypes: ['first-input'] });
-      }
-    </script>
   </body>
 </html>

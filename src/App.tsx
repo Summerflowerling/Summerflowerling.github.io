@@ -1,36 +1,29 @@
-import { motion } from 'framer-motion';
-import { lazy, Suspense } from 'react';
-import './styles/variables.css';
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Layout } from "./components/Layout";
+import { HomePage } from "./pages/HomePage";
 
-const HomePage = lazy(() => import('./pages/HomePage'));
+const LinkaPage = lazy(() => import("./pages/LinkaPage").then((m) => ({ default: m.LinkaPage })));
+const BakesFriendPage = lazy(() =>
+  import("./pages/BakesFriendPage").then((m) => ({ default: m.BakesFriendPage })),
+);
+const NotFoundPage = lazy(() =>
+  import("./pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })),
+);
 
-function App() {
+export default function App() {
   return (
-    <motion.div
-      initial={{ opacity: 1 }}
-      animate={{ opacity: 1 }}
-      style={{ position: 'relative' }}
-    >
-      <Suspense
-        fallback={
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              height: '100vh',
-              fontFamily: 'Prata, Times, serif',
-              fontSize: '1.2rem',
-            }}
-          >
-            Loading...
-          </div>
-        }
-      >
-        <HomePage />
+    <BrowserRouter>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="linka" element={<LinkaPage />} />
+            <Route path="bakesfriend" element={<BakesFriendPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
       </Suspense>
-    </motion.div>
+    </BrowserRouter>
   );
 }
-
-export default App;

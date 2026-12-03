@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <title>Yuling (Phoebe) Lin, CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 13mm 14mm 14mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "DM Sans", "Segoe UI", sans-serif;
+        color: #3a2a25;
+        font-size: 10.35pt;
+        line-height: 1.38;
+        background: #fffdf9;
+      }
+
+      header {
+        margin-bottom: 8px;
+      }
+
+      h1 {
+        font-family: Fraunces, Palatino, serif;
+        font-weight: 560;
+        font-size: 26pt;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        margin: 0 0 6px;
+      }
+
+      .contact {
+        font-family: "DM Mono", ui-monospace, monospace;
+        font-size: 8.6pt;
+        color: #5a3a33;
+        margin: 0;
+      }
+
+      h2 {
+        font-family: Fraunces, Palatino, serif;
+        font-weight: 560;
+        font-size: 13pt;
+        letter-spacing: -0.02em;
+        margin: 13px 0 5px;
+        padding-bottom: 2px;
+        border-bottom: 1px solid #e6ddd4;
+      }
+
+      p {
+        margin: 0 0 4px;
+      }
+
+      .summary {
+        margin: 0;
+      }
+
+      .skills p {
+        margin: 0 0 2px;
+      }
+
+      .role {
+        break-inside: avoid;
+        margin-top: 8px;
+      }
+
+      .role-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+      }
+
+      .role-head strong {
+        font-weight: 600;
+        font-size: 10.6pt;
+      }
+
+      .meta {
+        font-family: "DM Mono", ui-monospace, monospace;
+        font-size: 8.2pt;
+        color: #5a3a33;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .place {
+        font-family: "DM Mono", ui-monospace, monospace;
+        font-size: 8.3pt;
+        color: #5a3a33;
+        margin: 1px 0 3px;
+      }
+
+      ul {
+        margin: 2px 0 0;
+        padding-left: 1.15em;
+      }
+
+      li {
+        margin: 0 0 3px;
+      }
+
+      .edu .role {
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Yuling (Phoebe) Lin</h1>
+      <p class="contact">yulinglin@protonmail.com &nbsp;|&nbsp; Sydney &nbsp;|&nbsp; Full Working Rights</p>
+    </header>
+
+    <h2>Professional Summary</h2>
+    <p class="summary">
+      Software engineer with 4+ years of experience shipping web, mobile and in-vehicle applications
+      in TypeScript, React, Next.js and Node.js. I take products from idea to production, including
+      multi-tenant PostgreSQL with row-level security, automated testing, CI/CD, and checked LLM
+      workflows. Recently I founded Linka, a review tool for teachers now in production and piloted
+      with students, and I owned the admin portal of a healthcare SaaS used by 50+ dental clinics.
+    </p>
+
+    <h2>Skills</h2>
+    <div class="skills">
+      <p><strong>Languages:</strong> TypeScript, JavaScript, SQL, C#, HTML, CSS, Python (familiar)</p>
+      <p>
+        <strong>Frontend &amp; Mobile:</strong> React, Next.js, React Native, Vite, TanStack Query,
+        Zustand, Tailwind CSS, i18next
+      </p>
+      <p>
+        <strong>Backend &amp; Data:</strong> Node.js, Hono, Prisma, Zod, PostgreSQL, Supabase,
+        Row-Level Security (RLS), Edge Functions, SQLite, RESTful APIs, RBAC, Authentication &amp;
+        Authorization
+      </p>
+      <p>
+        <strong>Quality &amp; DevOps:</strong> Vitest, Jest, Playwright, React Testing Library, Unit
+        &amp; E2E Testing, TDD, CI/CD, GitHub Actions, Docker, AWS, Git, Agile
+      </p>
+      <p>
+        <strong>AI Engineering:</strong> LLM Integration, Prompt Versioning, Schema Output
+        Validation, Evaluation Harnesses, Rule-Based Guardrails
+      </p>
+    </div>
+
+    <h2>Experience</h2>
+
+    <section class="role">
+      <div class="role-head">
+        <strong>Founder &amp; Full-Stack Engineer, Linka (Independent SaaS)</strong>
+        <span class="meta">Jul 2026 – Present</span>
+      </div>
+      <p class="place">Sydney, Australia &nbsp;·&nbsp; linkaclass.com</p>
+      <ul>
+        <li>
+          Built and shipped a multi-tenant Next.js, React, and TypeScript SaaS platform for private
+          English teachers, featuring a teacher authoring tool and mobile-first student PWA with
+          spaced-repetition review (FSRS), SSR, and Server Actions on Vercel.
+        </li>
+        <li>
+          Designed a multi-tenant Supabase PostgreSQL schema with versioned migrations, enforcing
+          tenant and per-student data isolation via Row-Level Security (RLS), triggers, and pgTAP
+          database tests.
+        </li>
+        <li>
+          Architected a modular LLM extraction pipeline behind swappable adapters (LLM, storage,
+          notifications), with versioned prompts, an automated evaluation suite, and per-run spend
+          caps.
+        </li>
+        <li>
+          Implemented account-free student access (single-use binding tokens, HttpOnly device
+          credentials, teacher-controlled revocation), with unit and end-to-end tests in CI,
+          including Playwright specs and GitHub Actions workflows.
+        </li>
+      </ul>
+    </section>
+
+    <section class="role">
+      <div class="role-head">
+        <strong>Software Engineer, Auggie AI</strong>
+        <span class="meta">Jan 2025 – Feb 2026</span>
+      </div>
+      <p class="place">Sydney, Australia</p>
+      <ul>
+        <li>
+          Owned the Admin Portal for a production healthcare SaaS platform used by 50+ dental clinics,
+          covering client onboarding, customer data management, AI prompt configuration, and
+          third-party integrations within a monorepo.
+        </li>
+        <li>
+          Implemented Role-Based Access Control (RBAC) and authentication middleware for healthcare
+          data and user permissions.
+        </li>
+        <li>
+          Built and maintained type-safe REST APIs with Hono, PostgreSQL, Prisma, and Zod.
+        </li>
+        <li>
+          Optimised CI/CD pipelines and AWS deployment workflows, reducing build and deployment times
+          by approximately 20%.
+        </li>
+      </ul>
+    </section>
+
+    <section class="role">
+      <div class="role-head">
+        <strong>Software Engineer, MobileDrive (Stellantis Foxconn)</strong>
+        <span class="meta">Feb 2022 – Jul 2024</span>
+      </div>
+      <p class="place">Taipei, Taiwan</p>
+      <ul>
+        <li>
+          Led front-end development of a React Native smart-cockpit infotainment in-vehicle
+          application across backend, QA, product, and design teams, while mentoring a fellow
+          developer on React Native and CSS.
+        </li>
+        <li>
+          Built a greenfield React Native COVID-19 PCR mobile app integrating with at-home testing
+          hardware, collaborating across UI/UX, backend, and hardware teams to deliver reusable UI
+          components.
+        </li>
+        <li>
+          Maintained 80%+ automated test coverage under TDD practices, supporting reliable CI/CD
+          deployments.
+        </li>
+      </ul>
+    </section>
+
+    <section class="role">
+      <div class="role-head">
+        <strong>STEM Coding Instructor, First Code Academy</strong>
+        <span class="meta">Mar 2019 – Feb 2022</span>
+      </div>
+      <p class="place">Tainan, Taiwan</p>
+      <ul>
+        <li>
+          Delivered practical coding workshops to 50+ students and coordinated school holiday
+          programmes as primary instructor with operations managers and partner organisations.
+        </li>
+      </ul>
+    </section>
+
+    <h2>Selected Projects</h2>
+    <section class="role">
+      <div class="role-head">
+        <strong>BakesFriend, AI Recipe Customisation Platform</strong>
+        <span class="meta">Feb 2026 – Jul 2026</span>
+      </div>
+      <p class="place">Sydney, Australia &nbsp;·&nbsp; bakesfriend.com</p>
+      <ul>
+        <li>
+          Built a recipe customisation platform (React, TypeScript, Vite, Supabase, Deno Edge
+          Functions) supporting 12 dessert types, 5-language localisation with lazy loading and
+          translation caching, a 5-step wizard, and tiered usage limits.
+        </li>
+        <li>
+          Built a model pipeline with Zod schema validation, one repair retry, prompt versioning, and
+          rule-based unit conversion, checked with a 49-case evaluation harness (3 runs each, 146 of
+          147 checks passed on format and dietary constraints).
+        </li>
+        <li>
+          Automated GitHub Actions pipelines to type-check, test, and dry-run database migrations on
+          every pull request, deploying migrations and Edge Functions on merge.
+        </li>
+      </ul>
+    </section>
+
+    <h2>Education &amp; Languages</h2>
+    <div class="edu">
+      <section class="role">
+        <div class="role-head">
+          <strong>Bachelor of Arts in English</strong>
+          <span class="meta">2009 – 2011</span>
+        </div>
+        <p class="place">Wenzao Ursuline University of Languages, Kaohsiung, Taiwan</p>
+      </section>
+      <section class="role">
+        <div class="role-head">
+          <strong>Associate Degree of Arts, Japanese (Minor: English)</strong>
+          <span class="meta">2004 – 2009</span>
+        </div>
+        <p class="place">Wenzao Ursuline University of Languages, Kaohsiung, Taiwan</p>
+      </section>
+      <section class="role">
+        <div class="role-head">
+          <strong>Front End Web Developer Nanodegree</strong>
+          <span class="meta">2020 – 2021</span>
+        </div>
+        <p class="place">Udacity (online)</p>
+      </section>
+      <p style="margin-top: 8px"><strong>Languages:</strong> English, Mandarin Chinese, Japanese</p>
+    </div>
+  </body>
+</html>
