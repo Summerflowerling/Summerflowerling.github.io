@@ -129,11 +129,11 @@
 
     <h2>Professional Summary</h2>
     <p class="summary">
-      Full-Stack Software Engineer with 4+ years of experience delivering production web, mobile, and
-      in-vehicle applications in TypeScript, React, Next.js, and Node.js. Proven track record in
-      end-to-end product ownership, multi-tenant PostgreSQL architecture with Row-Level Security,
-      automated testing, and CI/CD pipelines, with production expertise building validated, testable
-      LLM workflows.
+      Software Engineer with 4+ years of experience shipping web, mobile and in-vehicle applications
+      in TypeScript, React, Next.js and Node.js. I take products from idea to production, including
+      multi-tenant PostgreSQL with row-level security, automated testing, CI/CD, and checked LLM
+      workflows. Recently I founded Linka, a review tool for teachers now in production and piloted
+      with students, and I owned the admin portal of a healthcare SaaS used by 50+ dental clinics.
     </p>
 
     <h2>Skills</h2>
@@ -173,19 +173,19 @@
           spaced-repetition review (FSRS), SSR, and Server Actions on Vercel.
         </li>
         <li>
-          Designed a Supabase PostgreSQL schema (33 tables, 75 versioned migrations) enforcing tenant
-          and per-student data isolation via Row-Level Security (RLS), triggers, and pgTAP database
-          tests.
+          Designed a multi-tenant Supabase PostgreSQL schema with versioned migrations, enforcing
+          tenant and per-student data isolation via Row-Level Security (RLS), triggers, and pgTAP
+          database tests.
         </li>
         <li>
           Architected a modular LLM extraction pipeline behind swappable adapters (LLM, storage,
-          notifications) with 21 versioned prompts, an automated evaluation suite, and per-run spend
+          notifications), with versioned prompts, an automated evaluation suite, and per-run spend
           caps.
         </li>
         <li>
           Implemented account-free student access (single-use binding tokens, HttpOnly device
-          credentials, teacher-controlled revocation) and automated delivery with 97 unit-test files,
-          34 Playwright E2E specs, and 4 GitHub Actions workflows.
+          credentials, teacher-controlled revocation), with unit and end-to-end tests in CI,
+          including Playwright specs and GitHub Actions workflows.
         </li>
       </ul>
     </section>
@@ -199,16 +199,15 @@
       <ul>
         <li>
           Owned the Admin Portal for a production healthcare SaaS platform used by 50+ dental clinics,
-          delivering workflows for client onboarding, customer data management, AI prompt
-          configuration, and third-party integrations within a monorepo.
+          covering client onboarding, customer data management, AI prompt configuration, and
+          third-party integrations within a monorepo.
         </li>
         <li>
-          Implemented Role-Based Access Control (RBAC) and authentication middleware to safeguard
-          sensitive healthcare data and manage permissions across user roles.
+          Implemented Role-Based Access Control (RBAC) and authentication middleware for healthcare
+          data and user permissions.
         </li>
         <li>
-          Built and maintained type-safe RESTful APIs with Hono, PostgreSQL, Prisma, and Zod,
-          ensuring reliable data validation and maintainable backend services.
+          Built and maintained type-safe REST APIs with Hono, PostgreSQL, Prisma, and Zod.
         </li>
         <li>
           Optimised CI/CD pipelines and AWS deployment workflows, reducing build and deployment times
@@ -269,9 +268,9 @@
           translation caching, a 5-step wizard, and tiered usage limits.
         </li>
         <li>
-          Engineered deterministic LLM outputs combining Zod schema validation, automatic repair
-          retries, prompt versioning, and rule-based unit conversion; validated via a 49-case
-          evaluation harness (3 runs each, 146/147 pass rate on format and dietary constraints).
+          Built a model pipeline with Zod schema validation, one repair retry, prompt versioning, and
+          rule-based unit conversion, checked with a 49-case evaluation harness (3 runs each, 146 of
+          147 checks passed on format and dietary constraints).
         </li>
         <li>
           Automated GitHub Actions pipelines to type-check, test, and dry-run database migrations on

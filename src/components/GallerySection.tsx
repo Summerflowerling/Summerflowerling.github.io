@@ -27,12 +27,9 @@ export function GallerySection() {
   return (
     <section ref={sectionRef} className={`wrap reveal ${styles.section}`} id="gallery">
       <div className={styles.head}>
-        <h2>On the side, I paint</h2>
-        <p>watercolour</p>
+        <h2>Watercolours</h2>
       </div>
-      <p className={styles.note}>
-        A small watercolour practice sits alongside the engineering work.
-      </p>
+      <p className={styles.note}>When I am not in the editor, I paint. These are a few of mine.</p>
       <div className={styles.grid}>
         {paintings.map((item, index) => (
           <figure className={styles.frame} key={item.id}>

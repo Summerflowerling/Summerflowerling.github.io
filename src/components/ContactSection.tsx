@@ -10,9 +10,10 @@ export function ContactSection() {
       <div className={styles.box}>
         <h2>Let’s talk.</h2>
         <p>
-          I’m based in Sydney, and I’m open to software engineering roles, especially
-          building AI products, or working in edtech. If something here resonates, I’d like to
-          hear from you.
+          I’m based in Sydney, and I am looking for software roles where I can ship a product end
+          to end, whether that is frontend, full-stack, product engineering, or work with language
+          models. Education is the area I know best, then health, though I am open wherever the
+          skills are a good match. If you would like to talk, write to me.
         </p>
         <a className={styles.mail} href={`mailto:${site.email}`}>
           {site.email}

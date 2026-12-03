@@ -4,14 +4,16 @@ import styles from "./Hero.module.css";
 export function Hero() {
   return (
     <section className={`hero wrap ${styles.hero}`}>
-      <p className={styles.eyebrow}>AI product builder · software engineer · Sydney</p>
-      <h1>I build AI products, with a particular love of edtech.</h1>
+      <p className={styles.eyebrow}>Software engineer · Sydney</p>
+      <h1>I design and ship the tools I once needed myself.</h1>
       <p className={styles.lead}>
-        I’m Yuling (Phoebe) Lin, a full-stack software engineer in Sydney. I love building AI
-        products end to end, from the interface to a validated model pipeline, and education is
-        the work I care about most. I’m the founder of Linka, an AI review tool for private
-        English teachers, now deployed to production and piloted with students. Just before that I
-        built BakesFriend, an AI recipe customisation platform of my own.
+        I’m Yuling (Phoebe) Lin, a software engineer in Sydney. I take problems I have actually
+        lived with and see them through to a product people can use. Education is the work I care
+        about most. I founded Linka, a review tool I built for my own classes, now in production
+        and piloted with students. Just before that I built BakesFriend, starting from a gluten-free
+        banana cake I wanted to make again. Earlier I owned the admin portal of a healthcare SaaS
+        used by 50+ dental clinics, and led the front end of a React Native infotainment app at
+        MobileDrive.
       </p>
       <p className={styles.meta}>
         <span>Sydney</span>

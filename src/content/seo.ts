@@ -9,23 +9,23 @@ export type RouteSeo = {
 
 export const routeSeo = {
   home: {
-    title: "Yuling (Phoebe) Lin · AI products and software",
+    title: "Yuling (Phoebe) Lin · Software Engineer",
     description:
-      "Full-stack software engineer in Sydney. I build AI products, with a particular love of edtech. Founder of Linka; previously BakesFriend, Auggie AI, and MobileDrive.",
+      "Software Engineer in Sydney. I turn first-hand problems into products, and I care most about education. I founded Linka, now in production and piloted with students. Previously BakesFriend, Auggie AI and MobileDrive.",
     path: "/",
     ogType: "website",
   },
   linka: {
     title: "Linka, case study · Yuling (Phoebe) Lin",
     description:
-      "A multi-tenant AI review tool for private English teachers, deployed to production and piloted with students.",
+      "A review tool I built for my own classes, now in production and piloted with students. Teachers turn a lesson into short, spaced practice. Students review on a phone, without another account.",
     path: "/linka",
     ogType: "article",
   },
   bakesfriend: {
     title: "BakesFriend, case study · Yuling (Phoebe) Lin",
     description:
-      "An AI recipe customisation platform I built end to end: model pipeline, evaluation, and a five-step wizard.",
+      "I built BakesFriend after trying to remake a gluten-free banana cake from texture alone. It adjusts a recipe to diet, sweetness, texture and portion, with a checked model pipeline and a 49-case evaluation harness.",
     path: "/bakesfriend",
     ogType: "article",
   },
@@ -43,7 +43,7 @@ export const personJsonLd = {
     {
       "@type": "Person",
       name: site.name,
-      jobTitle: "Full-stack software engineer",
+      jobTitle: "Software Engineer",
       email: `mailto:${site.email}`,
       url: `${site.url}/`,
       address: {

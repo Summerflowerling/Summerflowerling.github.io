@@ -4,8 +4,8 @@ import { site } from "./site";
 export const bakesfriend: CaseStudyContent = {
   filename: "bakesfriend.app / case-study",
   eyebrow: "Case study · Feb 2026 – Jul 2026",
-  title: "BakesFriend, a recipe adjusted to the baker.",
-  deck: "I built BakesFriend as software engineer and product owner: an AI platform that customises a dessert recipe to diet, sugar type, sweetness, texture and portion, instead of asking someone to rewrite it by hand.",
+  title: "BakesFriend, a recipe tuned to the baker.",
+  deck: "I built BakesFriend as software engineer and product owner after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the exact ingredients, and I wanted help to tune a cake to the way I like it. The product customises a dessert recipe to diet, sugar type, sweetness, texture and portion, instead of asking someone to rewrite it by hand.",
   meta: [
     { text: "Software Engineer & Product Owner" },
     { text: "Sydney, Australia" },
@@ -25,8 +25,8 @@ export const bakesfriend: CaseStudyContent = {
     {
       heading: "The problem",
       paragraphs: [
-        "A written recipe assumes one diet, one sweetness and one tin size. Changing it (vegan, less sugar, a different texture, a smaller batch) usually means guessing. The guess is easy to get wrong: a vegan muffin that still lists milk, or a quantity that does not survive a change of units.",
-        "I wanted the baker to choose the constraints, and the system to return a recipe that still reads like something you could shop for.",
+        "I wanted to remake a gluten-free banana cake I had eaten. I could still remember the texture, but not the exact ingredients, and I wished something could tune a cake to the way I like it, with the kind of ingredients I already cook with.",
+        "A written recipe usually assumes one diet, one sweetness and one tin size. Changing it (vegan, less sugar, a different texture, a smaller batch) often means guessing. The guess is easy to get wrong: a vegan muffin that still lists milk, or a quantity that does not survive a change of units. The product I shipped lets the baker choose diet, sugar type, sweetness, texture and portion, and returns a recipe that still reads like something you could shop for.",
       ],
     },
     {
@@ -98,10 +98,10 @@ export const bakesfriend: CaseStudyContent = {
       ],
     },
     {
-      heading: "What the database is allowed to do",
+      heading: "Who can change a usage quota",
       paragraphs: [
         "Postgres holds the quota and the usage log. Row-Level Security is on the tables. A signed-in client can read their own usage row and cannot write it. Quota functions run only as the service role.",
-        "That split is deliberate. An earlier policy covered every command, so a signed-in session could reset its own usage row and step past the free limit, and each extra recipe is a paid model call. The replacement policy allows only a read, and the table grants are reduced to select as a second layer. Writes go through the edge function.",
+        "An earlier policy covered every command, so a signed-in session could reset its own usage row and step past the free limit, and each extra recipe is a paid model call. The replacement policy allows only a read, and the table grants are reduced to select as a second layer. Writes go through the edge function.",
       ],
     },
     {
@@ -121,7 +121,7 @@ export const bakesfriend: CaseStudyContent = {
     {
       heading: "Outcome",
       paragraphs: [
-        "What I can stand behind is the system that was built and checked. The site is live. The model is called only from the server. The evaluation suite caught a vegan recipe that still listed milk. The try page shows the adjustments with recipes prepared in advance, so looking at the product does not spend a model call.",
+        "The site is live. The model is called only from the server. The evaluation suite caught a vegan recipe that still listed milk. The try page shows the adjustments with recipes prepared in advance, so looking at the product does not spend a model call.",
       ],
     },
   ],

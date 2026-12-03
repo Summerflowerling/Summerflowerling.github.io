@@ -4,8 +4,8 @@ import { site } from "./site";
 export const linka: CaseStudyContent = {
   filename: "linka.app / case-study",
   eyebrow: "Case study · Jul 2026 – present",
-  title: "Linka, for the lesson after the lesson.",
-  deck: "I built Linka as founder and full-stack engineer: a multi-tenant SaaS that helps private English teachers turn today’s materials into short, spaced reviews, then see what is still shaky before the next class.",
+  title: "Linka, the review tool I built for my own classes.",
+  deck: "I founded Linka as a full-stack engineer because writing review work for my students was taking too much of my time, and because I wanted them to enjoy the practice. It is a tool for private English teachers: they turn today’s materials into short, spaced reviews, and can see what is still shaky before the next class.",
   meta: [
     { text: "Founder & Full-Stack Engineer" },
     { text: "Sydney, Australia" },
@@ -24,8 +24,8 @@ export const linka: CaseStudyContent = {
     {
       heading: "The problem",
       paragraphs: [
-        "A private lesson is only an hour. After class, the teacher still has to turn what was just taught into review that a student will actually do, and it is hard to know, before the next lesson, which words or phrases are still shaky.",
-        "I wanted a tool that starts from the lesson the teacher already taught, keeps the teacher in charge of what goes out, and lets a student practise on a phone without setting up another account.",
+        "After class, I used to spend a lot of time turning what we had just covered into review a student would actually do. I also wanted that review to feel like fun, not like homework, and it was hard to know, before the next lesson, which words or phrases were still shaky.",
+        "I built Linka so the work could start from the lesson I had already taught, so I would stay in charge of what went out, and so a student could practise on a phone without setting up another account.",
       ],
     },
     {
@@ -48,22 +48,22 @@ export const linka: CaseStudyContent = {
     {
       heading: "Architecture and the AI pipeline",
       paragraphs: [
-        "The platform is a multi-tenant Next.js, React and TypeScript application. Data lives in Supabase PostgreSQL. The schema (33 tables, with 75 versioned migrations) enforces tenant and per-student isolation through Row-Level Security, triggers, and pgTAP database tests.",
-        "Lesson extraction sits behind a modular LLM pipeline with swappable adapters for the model, storage and notifications. Prompts are versioned (21 versions in the suite), each run is scored by an automated evaluation harness, and spend is capped per run. The evaluation also runs in CI, against a baseline, with that same spend cap.",
-        "I kept the boundaries deliberate: adapters can change, the teacher still approves every draft, and the database, not the application server alone, is responsible for isolation.",
+        "The platform is a multi-tenant Next.js, React and TypeScript application. Data lives in Supabase PostgreSQL with row-level security. The schema enforces tenant and per-student isolation through Row-Level Security, triggers, and pgTAP database tests, and the migrations are versioned.",
+        "Lesson extraction sits behind a modular LLM pipeline with swappable adapters for the model, storage and notifications. Prompts are versioned, each run is scored by an automated evaluation harness, and spend is capped per run. The evaluation also runs in CI, against a baseline, with that same spend cap.",
+        "Adapters can change, the teacher still approves every draft, and the database, not the application server alone, is responsible for isolation.",
       ],
     },
     {
       heading: "Testing",
       paragraphs: [
-        "Linka was built with a test-first workflow, 6 architecture decision records, and continuous integration on GitHub Actions. The suite includes 97 unit-test files, 34 Playwright end-to-end specs, and 4 workflows that run unit and database tests, the extraction evaluation (with a spend cap), and migrations on merge.",
-        "Account-data changes are audit-logged, and a student-data consent flow lives in the product. I wanted the risky paths (tenancy, tokens, and model output) to be checked automatically, not only by hand before a release.",
+        "Linka was built with a test-first workflow, architecture decision records, and continuous integration on GitHub Actions. The suite includes unit tests and Playwright end-to-end specs, and workflows that run unit and database tests, the extraction evaluation (with a spend cap), and migrations on merge.",
+        "Account-data changes are audit-logged, and a student-data consent flow lives in the product. The risky paths (tenancy, tokens, and model output) are checked automatically, not only by hand before a release.",
       ],
     },
     {
       heading: "A quieter sign-up",
       paragraphs: [
-        "Early on, I saw sign-up attempts that entered an email address and then stopped. My working hypothesis was that the remaining questions were asking too much, too soon.",
+        "Early on, I saw sign-up attempts that entered an email address and then stopped. I thought the remaining questions were asking too much, too soon.",
         "The shipped flow is slimmer. Before activation, only a location confirmation remains. Questions about the teacher’s situation now sit on an in-app feedback page, after activation. Each later step has one optional question, asking whether the flow is easy to use, with feedback in real time.",
         "I have not measured a completion-rate change, so I will not claim that the redesign improved sign-up. It did make the first session shorter, and it moved research questions out of the way of starting work.",
       ],
@@ -81,14 +81,14 @@ export const linka: CaseStudyContent = {
     {
       heading: "Outcome",
       paragraphs: [
-        "Linka is deployed to production and has been piloted with students, who review material with spaced repetition. I am still learning from that pilot, carefully, and without dressing early use up as traction.",
+        "Linka is deployed to production and has been piloted with students, who review material with spaced repetition. I am still learning from that early use.",
       ],
     },
   ],
   credit: {
     heading: "A note on credit",
     paragraphs: [
-      "I founded Linka in July 2026 and remain the founder and full-stack engineer. A collaborator joined later. This was not a solo effort for the whole of the project, and the work on this page should be read that way.",
+      "I founded Linka in July 2026 and remain the founder and full-stack engineer. A collaborator joined later. This was not a solo effort for the whole of the project.",
     ],
   },
   liveHref: site.linka,

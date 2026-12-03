@@ -1,6 +1,6 @@
 # Yuling (Phoebe) Lin, portfolio
 
-Personal site for Yuling (Phoebe) Lin, a full-stack software engineer in Sydney who builds AI products, with a particular love of edtech.
+Personal site for Yuling (Phoebe) Lin, a software engineer in Sydney who turns first-hand problems into products, with a particular love of education.
 
 Live site: [summerflowerling.github.io](https://summerflowerling.github.io/)
 

@@ -22,8 +22,7 @@ export function ExperienceStrip() {
   return (
     <section ref={ref} className={`wrap reveal ${styles.section}`} id="experience">
       <div className={styles.head}>
-        <h2>Experience, in brief</h2>
-        <p>Newest first</p>
+        <h2>Experience</h2>
       </div>
       <div className={styles.strip}>
         <RoleList roles={engineeringRoles} />
