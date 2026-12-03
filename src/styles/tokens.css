@@ -1,0 +1,46 @@
+/* Palette B — dusty peach. Light theme only. */
+:root {
+  --paper: #f5f3f0;
+  --paper-2: #faf6f1;
+  --ink: #3a2a25;
+  --ink-soft: #5a3a33;
+  --muted: #6a5b4e;
+  --line: #e6ddd4;
+  --peach: #d99985;
+  --peach-deep: #ce9777;
+  --terracotta: #5a3a33;
+  --sky: #e8d5c4;
+  --sky-2: #d9cbb0;
+  --sky-deep: #796e54;
+  --sky-ink: #5a3a33;
+  --dot-red: #c97860;
+  --dot-yellow: #d4a24c;
+  --dot-green: #7a8a55;
+  --white: #fffdf9;
+  --shadow-rgb: 90, 58, 51;
+  --shadow: 0 12px 40px rgba(var(--shadow-rgb), 0.08);
+  --header-bg: color-mix(in srgb, var(--paper) 88%, transparent);
+  --sticker-peach-bg: #f0d8c8;
+  --sticker-star-bg: #e8ead4;
+  --window-border: #d9cfc4;
+  --titlebar-from: #f3ece4;
+  --titlebar-to: #e8ddd2;
+  --titlebar-border: #d4c6b8;
+  --shot-a: #f3e6da;
+  --shot-b: #ead7c8;
+  --shot-border: #d4b8a4;
+  --shot-caption-bg: rgba(245, 243, 240, 0.94);
+  --chip-bg: #e4e2cf;
+  --chip-warm-bg: #f0d8c8;
+  --gallery-mat-from: #ead9c8;
+  --gallery-mat-to: #d99985;
+  --contact-wash: #efe4d8;
+  --radius: 14px;
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --sans: "DM Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+  --mono: "DM Mono", "SFMono-Regular", ui-monospace, monospace;
+  --max: 1120px;
+  --motion: 220ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}

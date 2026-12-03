@@ -1,79 +1,39 @@
-import { motion } from 'framer-motion';
-import { useCallback } from 'react';
-import { SECTIONS, HEADER_ANIMATIONS } from '../const/headerData';
-import styles from './Header.module.css';
-import { useHeaderState } from '../hook/useHeaderState';
-import { useNavigation } from '../hook/useNavigation';
-import { AnimatedLogo } from './Header/AnimatedLogo';
-import { NavigationMenu } from './Header/NavigationMenu';
-import { BurgerMenu } from './Header/BurgerMenu';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { navItems, site } from "../content/site";
+import styles from "./Header.module.css";
 
-interface HeaderProps {
-  currentSection: string;
-  onSectionChange: (sectionId: string) => void;
-}
+export function Header() {
+  const [stuck, setStuck] = useState(false);
 
-const Header = ({ currentSection, onSectionChange }: HeaderProps) => {
-  const {
-    scrolled,
-    expanded,
-    setExpanded,
-    handleHeaderClick,
-    handleBurgerClick,
-  } = useHeaderState();
-  const { navigateToSection } = useNavigation({
-    currentSection,
-    onSectionChange,
-    setExpanded,
-  });
-
-  const handleStopPropagation = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation();
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const headerClassName = `${styles.navBox} ${
-    scrolled ? styles.scrolled : ''
-  } ${expanded ? styles.expanded : ''}`;
-  const headerCursor = expanded ? 'pointer' : 'default';
-  const isNavigationVisible = !scrolled || expanded;
-  const isBurgerVisible = scrolled && !expanded;
-
   return (
-    <>
-      <motion.div
-        className={headerClassName}
-        animate='header'
-        variants={HEADER_ANIMATIONS.logoContainer}
-        initial='header'
-        onClick={handleHeaderClick}
-        style={{ cursor: headerCursor }}
-      >
-        <AnimatedLogo className={styles.logo} />
-
-        <NavigationMenu
-          sections={SECTIONS}
-          currentSection={currentSection}
-          onNavigate={navigateToSection}
-          isVisible={isNavigationVisible}
-          onStopPropagation={handleStopPropagation}
-        />
-      </motion.div>
-
-      <BurgerMenu
-        isVisible={isBurgerVisible}
-        onClick={handleBurgerClick}
-        onKeyDown={(e: React.KeyboardEvent) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            e.stopPropagation();
-            if (!expanded) {
-              setExpanded(true);
-            }
-          }
-        }}
-      />
-    </>
+    <header className={stuck ? `${styles.header} ${styles.stuck}` : styles.header}>
+      <div className={`wrap ${styles.nav}`}>
+        <Link className={styles.logo} to="/">
+          {site.name}
+        </Link>
+        <nav aria-label="Primary">
+          <ul className={styles.links}>
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link to={item.href}>{item.label}</Link>
+              </li>
+            ))}
+            <li>
+              <a className="button" href={site.cvPath} download>
+                Download CV
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
   );
-};
-
-export default Header;
+}

@@ -1,0 +1,58 @@
+.section {
+  padding: 8px 0 24px;
+  scroll-margin-top: 84px;
+}
+
+.box {
+  background: linear-gradient(180deg, var(--contact-wash) 0%, var(--white) 42%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 40px 40px 36px;
+  box-shadow: var(--shadow);
+}
+
+.box h2 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+}
+
+.box p {
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin: 0 0 18px;
+}
+
+.mail {
+  display: inline-block;
+  margin: 4px 0 18px;
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .box {
+    padding: 28px 22px;
+  }
+}
