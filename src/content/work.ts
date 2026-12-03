@@ -53,13 +53,13 @@ export const chapters: Chapter[] = [
     when: "Sydney · Feb 2026 – Jul 2026",
     title: "BakesFriend started with a banana cake I wanted to remake",
     paragraphs: [
-      "As software engineer and product owner I designed and shipped BakesFriend after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the exact ingredients, and I wanted help to tune a cake to the way I like it. The product lets a baker set diet, sugar type, sweetness, texture and portion, and get a recipe back, instead of rewriting one by hand.",
+      "As software engineer and product owner I designed and shipped BakesFriend after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the exact ingredients, and I wanted help to tune a cake to the way I like it. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves.",
     ],
     card: {
       filename: "bakesfriend.app",
       title: "BakesFriend",
       meta: "Software Engineer & Product Owner · Feb 2026 – Jul 2026",
-      copy: "I started this after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the ingredients, and I wanted help to tune a cake to my taste. You set diet, sugar, sweetness, texture and portion, and get a recipe that still reads like a shopping list. Built with React, TypeScript and Vite, with a model pipeline checked by a 49-case evaluation harness (146 of 147 checks passed).",
+      copy: "I started this after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the ingredients, and I wanted help to tune a cake to my taste. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves. Built with React, TypeScript and Vite, with a model pipeline checked by a 49-case evaluation harness (146 of 147 checks passed).",
       chips: ["React", "TypeScript", "Vite", "Supabase", "Zod"],
       warm: true,
       image: {

@@ -25,7 +25,7 @@ export const routeSeo = {
   bakesfriend: {
     title: "BakesFriend, case study · Yuling (Phoebe) Lin",
     description:
-      "I built BakesFriend after trying to remake a gluten-free banana cake from texture alone. It adjusts a recipe to diet, sweetness, texture and portion, with a checked model pipeline and a 49-case evaluation harness.",
+      "I built BakesFriend after trying to remake a gluten-free banana cake from texture alone. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them. A 49-case evaluation harness checks the model pipeline.",
     path: "/bakesfriend",
     ogType: "article",
   },

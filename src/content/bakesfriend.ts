@@ -5,7 +5,7 @@ export const bakesfriend: CaseStudyContent = {
   filename: "bakesfriend.app / case-study",
   eyebrow: "Case study · Feb 2026 – Jul 2026",
   title: "BakesFriend, a recipe tuned to the baker.",
-  deck: "I built BakesFriend as software engineer and product owner after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the exact ingredients, and I wanted help to tune a cake to the way I like it. The product customises a dessert recipe to diet, sugar type, sweetness, texture and portion, instead of asking someone to rewrite it by hand.",
+  deck: "I built BakesFriend as software engineer and product owner after I tried to remake a gluten-free banana cake I had eaten. I remembered the texture, not the exact ingredients, and I wanted help to tune a cake to the way I like it. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves.",
   meta: [
     { text: "Software Engineer & Product Owner" },
     { text: "Sydney, Australia" },
@@ -26,7 +26,7 @@ export const bakesfriend: CaseStudyContent = {
       heading: "The problem",
       paragraphs: [
         "I wanted to remake a gluten-free banana cake I had eaten. I could still remember the texture, but not the exact ingredients, and I wished something could tune a cake to the way I like it, with the kind of ingredients I already cook with.",
-        "A written recipe usually assumes one diet, one sweetness and one tin size. Changing it (vegan, less sugar, a different texture, a smaller batch) often means guessing. The guess is easy to get wrong: a vegan muffin that still lists milk, or a quantity that does not survive a change of units. The product I shipped lets the baker choose diet, sugar type, sweetness, texture and portion, and returns a recipe that still reads like something you could shop for.",
+        "A written recipe usually assumes one diet, one sweetness and one tin size. Changing it (vegan, less sugar, a different texture, a smaller batch) often means guessing. The guess is easy to get wrong: a vegan muffin that still lists milk, or a quantity that does not survive a change of units. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them, so there’s no need to adapt one themselves. It still reads like something you could shop for.",
       ],
     },
     {

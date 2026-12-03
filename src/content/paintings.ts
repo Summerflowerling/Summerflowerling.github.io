@@ -30,10 +30,9 @@ export const paintings: Painting[] = [
     thumb: "/img/paintings/flowers-make-us-girl-600.webp",
     full: "/img/paintings/flowers-make-us-girl-1600.webp",
     thumbWidth: 600,
-    thumbHeight: 450,
+    thumbHeight: 800,
     fullWidth: 1600,
-    fullHeight: 1200,
-    fit: "contain",
+    fullHeight: 2133,
   },
   {
     id: "flowers-make-us-girl-2",
