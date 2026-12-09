@@ -1,6 +1,7 @@
 import type { Chapter } from "../content/work";
 import { chapters } from "../content/work";
 import { useReveal } from "../hooks/useReveal";
+import { TimelineSquirrel } from "./TimelineSquirrel";
 import { WindowCard } from "./WindowCard";
 import styles from "./WorkSection.module.css";
 
@@ -13,7 +14,7 @@ function ChapterItem({ chapter }: { chapter: Chapter }) {
         {chapter.marker ? chapter.marker : null}
         <small>{chapter.when}</small>
       </div>
-      <div className={styles.rail} aria-hidden="true" />
+      <div className={styles.rail} data-rail="" aria-hidden="true" />
       <div className={styles.body}>
         <h3>{chapter.title}</h3>
         {chapter.paragraphs.map((paragraph) => (
@@ -37,7 +38,8 @@ export function WorkSection() {
       <div ref={headRef} className={`reveal ${styles.head}`}>
         <h2>Work</h2>
       </div>
-      <div>
+      <div className={styles.timeline}>
+        <TimelineSquirrel />
         {chapters.map((chapter) => (
           <ChapterItem chapter={chapter} key={chapter.title} />
         ))}

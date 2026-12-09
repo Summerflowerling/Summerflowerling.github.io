@@ -28,6 +28,10 @@
   font-size: 12px;
 }
 
+.timeline {
+  position: relative;
+}
+
 .chapter {
   display: grid;
   grid-template-columns: 168px 28px 1fr;
@@ -59,31 +63,7 @@
 
 .rail {
   position: relative;
-}
-
-.rail::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 8px;
-  bottom: -36px;
-  width: 1px;
-  background: var(--sky-2);
-  transform: translateX(-50%);
-}
-
-.chapter:last-child .rail::before {
-  bottom: 8px;
-}
-
-:global(.motion) .rail::before {
-  transform: translateX(-50%) scaleY(0);
-  transform-origin: top center;
-}
-
-:global(.motion) .chapter:global(.is-in) .rail::before {
-  transform: translateX(-50%) scaleY(1);
-  transition: transform 0.8s var(--ease);
+  z-index: 2;
 }
 
 :global(.motion) .chapter:global(.is-in) .rail::after {

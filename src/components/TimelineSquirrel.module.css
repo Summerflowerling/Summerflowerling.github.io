@@ -1,0 +1,136 @@
+.spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--track-x, 12.875rem);
+  width: 0;
+  pointer-events: none;
+}
+
+.spine,
+.spine * {
+  pointer-events: none;
+}
+
+@media (max-width: 50em) {
+  .spine {
+    left: var(--track-x, 0.6875rem);
+  }
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  z-index: 0;
+  top: var(--track-top, 2.25rem);
+  bottom: var(--track-bottom, 2.25rem);
+  width: 0.0625rem;
+  transform: translateX(-50%);
+  border-radius: 1rem;
+  background: var(--sky-2);
+}
+
+.rope {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  top: var(--track-top, 2.25rem);
+  width: 0.14rem;
+  height: max(0rem, calc(var(--paw-y, 2.72rem) - var(--track-top, 2.25rem) + 0.12rem));
+  transform: translateX(-50%);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--ink) 36%, var(--peach-deep));
+}
+
+.squirrel {
+  --grip-x: 0.6071;
+  --grip-y: 0.1182;
+  position: absolute;
+  left: 0;
+  z-index: 3;
+  top: var(--paw-y, 2.72rem);
+  width: clamp(2.7rem, 3.8vw, 3.45rem);
+  transform: translate(calc(var(--grip-x) * -100%), calc(var(--grip-y) * -100%));
+}
+
+@media (max-width: 50em) {
+  .squirrel {
+    width: 2.45rem;
+  }
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  --fur: var(--peach);
+  --fur-deep: color-mix(in srgb, var(--terracotta) 30%, var(--peach-deep));
+  --fur-light: color-mix(in srgb, var(--white) 46%, var(--peach));
+  --tail: color-mix(in srgb, var(--peach-deep) 72%, var(--dot-yellow));
+  --tail-light: color-mix(in srgb, var(--white) 42%, var(--peach-deep));
+  --cream: var(--paper-2);
+  --ear: color-mix(in srgb, var(--dot-red) 42%, var(--white));
+  --outline: var(--ink);
+}
+
+.pose {
+  opacity: 0;
+}
+
+.squirrel[data-pose="idle"] .idle {
+  opacity: 1;
+}
+
+.squirrel[data-pose="slide"] .slide {
+  opacity: 1;
+}
+
+.squirrel[data-pose="climb"] .climb {
+  opacity: 1;
+}
+
+.squirrel[data-pose="climb"] .climbA {
+  animation: climb-a 0.48s steps(2, end) infinite;
+}
+
+.squirrel[data-pose="climb"] .climbB {
+  animation: climb-b 0.48s steps(2, end) infinite;
+}
+
+@keyframes climb-a {
+  0% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes climb-b {
+  0% {
+    opacity: 0;
+  }
+
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .squirrel[data-pose="slide"] .slide,
+  .squirrel[data-pose="climb"] .climb,
+  .squirrel[data-pose="climb"] .climbA,
+  .squirrel[data-pose="climb"] .climbB {
+    animation: none;
+    opacity: 0;
+  }
+
+  .squirrel[data-pose] .idle {
+    animation: none;
+    opacity: 1;
+  }
+}
