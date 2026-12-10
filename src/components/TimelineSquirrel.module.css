@@ -89,20 +89,21 @@
 }
 
 .squirrel[data-pose="climb"] [data-frame="climb"] {
-  /* Keep the haunch. Cut only the dangling left hind paw and the
-     cream right toes that stick off the hip onto the rope. */
+  /* Keep the haunch. Cut the whole dangling hind paw (including its
+     left outline) and every cream toe on the rope so neither stays
+     behind when the feet swap places. */
   clip-path: polygon(
     0 0,
     100% 0,
-    100% 75%,
-    90.5% 75%,
-    90.5% 81%,
-    100% 81%,
+    100% 74.4%,
+    86% 74.4%,
+    86% 81.8%,
+    100% 81.8%,
     100% 100%,
-    57% 100%,
-    62% 86%,
-    38% 86%,
-    42% 100%,
+    58% 100%,
+    64% 83.6%,
+    33% 83.6%,
+    37% 100%,
     0 100%
   );
 }
@@ -115,19 +116,34 @@
 }
 
 .squirrel[data-pose="climb"] [data-frame="climb-foot-l"] {
-  clip-path: polygon(37% 84.6%, 63% 84.6%, 57% 100%, 41% 100%);
-  transform-origin: 49% 86.2%;
+  /* Full hanging paw. 0% stays in the source pose; 50% plants it on
+     the rope. Origin is the paw center so the cut tucks into the hip. */
+  clip-path: polygon(
+    36% 83.8%,
+    50% 83.6%,
+    62.5% 83.8%,
+    61% 87.5%,
+    57.5% 94%,
+    56% 100%,
+    44% 100%,
+    37.5% 94%,
+    35.5% 88.5%,
+    36% 85%
+  );
+  transform-origin: 48% 92%;
   animation: climb-foot-l 0.64s ease-in-out infinite;
 }
 
 .squirrel[data-pose="climb"] [data-frame="climb-foot-r"] {
-  clip-path: polygon(90% 74.5%, 100% 74.5%, 100% 82%, 90% 82%);
-  transform-origin: 91% 76.5%;
+  /* Cream toes on the rope. Same rectangle as the body notch so rest
+     has no seam; 50% hangs them down from the rump. */
+  clip-path: polygon(86% 74.4%, 100% 74.4%, 100% 81.8%, 86% 81.8%);
+  transform-origin: 92% 78%;
   animation: climb-foot-r 0.64s ease-in-out infinite;
 }
 
-/* 0% matches the source pose. Rotate around the ankle so the
-   cutout stays covered while the two hind paws swap the rope. */
+/* Opposite-phase swap: the hanging paw steps onto the rope while the
+   planted toes drop down. Body never flips or shifts. */
 @keyframes climb-foot-l {
   0%,
   100% {
@@ -135,7 +151,7 @@
   }
 
   50% {
-    transform: rotate(-24deg);
+    transform: translate(50%, -14%) rotate(-78deg);
   }
 }
 
@@ -146,7 +162,7 @@
   }
 
   50% {
-    transform: rotate(18deg);
+    transform: translate(-36%, 8%) rotate(90deg);
   }
 }
 
