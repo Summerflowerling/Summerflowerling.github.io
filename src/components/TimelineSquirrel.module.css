@@ -89,46 +89,64 @@
 }
 
 .squirrel[data-pose="climb"] [data-frame="climb"] {
-  /* Keep the rump; cut only the hind-paw notch. */
-  clip-path: polygon(0 0, 100% 0, 100% 84%, 70% 84%, 66% 100%, 32% 100%, 28% 84%, 0 84%);
+  /* Keep the haunch. Cut only the dangling left hind paw and the
+     cream right toes that stick off the hip onto the rope. */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 75%,
+    90.5% 75%,
+    90.5% 81%,
+    100% 81%,
+    100% 100%,
+    57% 100%,
+    62% 86%,
+    38% 86%,
+    42% 100%,
+    0 100%
+  );
 }
 
 .squirrel[data-pose="climb"] [data-frame="climb-foot-l"],
 .squirrel[data-pose="climb"] [data-frame="climb-foot-r"] {
   backface-visibility: hidden;
+  transform-box: border-box;
+  will-change: transform;
 }
 
 .squirrel[data-pose="climb"] [data-frame="climb-foot-l"] {
-  clip-path: polygon(36% 84%, 54% 84%, 54% 100%, 36% 100%);
-  transform-origin: 45% 84%;
-  animation: climb-foot-l 0.56s ease-in-out infinite;
+  clip-path: polygon(37% 84.6%, 63% 84.6%, 57% 100%, 41% 100%);
+  transform-origin: 49% 86.2%;
+  animation: climb-foot-l 0.64s ease-in-out infinite;
 }
 
 .squirrel[data-pose="climb"] [data-frame="climb-foot-r"] {
-  clip-path: polygon(54% 82%, 68% 82%, 68% 97%, 54% 97%);
-  transform-origin: 61% 83%;
-  animation: climb-foot-r 0.56s ease-in-out infinite;
+  clip-path: polygon(90% 74.5%, 100% 74.5%, 100% 82%, 90% 82%);
+  transform-origin: 91% 76.5%;
+  animation: climb-foot-r 0.64s ease-in-out infinite;
 }
 
+/* 0% matches the source pose. Rotate around the ankle so the
+   cutout stays covered while the two hind paws swap the rope. */
 @keyframes climb-foot-l {
   0%,
   100% {
-    transform: rotate(-18deg) translate(1%, -12%);
+    transform: none;
   }
 
   50% {
-    transform: rotate(6deg) translate(-4%, 2%);
+    transform: rotate(-24deg);
   }
 }
 
 @keyframes climb-foot-r {
   0%,
   100% {
-    transform: rotate(8deg) translate(8%, 2%);
+    transform: none;
   }
 
   50% {
-    transform: rotate(-18deg) translate(-2%, -12%);
+    transform: rotate(18deg);
   }
 }
 
