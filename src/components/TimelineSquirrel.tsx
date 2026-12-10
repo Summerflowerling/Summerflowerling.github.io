@@ -7,10 +7,9 @@ import styles from "./TimelineSquirrel.module.css";
 
 /* Paw grip, as a fraction of each image. Keep the matching --grip-x / --grip-y in the CSS. */
 const FRAMES = [
-  { src: idleSrc, pose: "idle", width: 73, height: 168 },
-  { src: slideSrc, pose: "slide", width: 76, height: 168 },
-  { src: climbSrc, pose: "climbA", width: 77, height: 168 },
-  { src: climbSrc, pose: "climbB", width: 77, height: 168 },
+  { src: idleSrc, frame: "idle", width: 73, height: 168 },
+  { src: slideSrc, frame: "slide", width: 76, height: 168 },
+  { src: climbSrc, frame: "climb", width: 77, height: 168 },
 ] as const;
 
 function SquirrelMark() {
@@ -18,14 +17,9 @@ function SquirrelMark() {
     <>
       {FRAMES.map((frame) => (
         <img
-          key={frame.pose}
-          className={[
-            styles.pose,
-            frame.pose === "climbA" || frame.pose === "climbB" ? styles.climb : "",
-            styles[frame.pose],
-          ]
-            .filter(Boolean)
-            .join(" ")}
+          key={frame.frame}
+          className={styles.frame}
+          data-frame={frame.frame}
           src={frame.src}
           alt=""
           width={frame.width}
