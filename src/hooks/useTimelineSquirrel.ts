@@ -4,11 +4,14 @@ type Pose = "idle" | "slide" | "climb";
 
 const IDLE_MS = 200;
 const DIR_THRESHOLD = 1.5;
+/** Same reached-line as useTimelineDraw (`window.innerHeight * 0.62`). */
+const FOCUS_LINE = 0.62;
 
 /**
- * Pins the squirrel just under the sticky header, clamped to the first and
- * last chapter dots. Scroll direction sets the pose; 200ms without scroll
- * returns it to a hanging idle. Reduced motion leaves it on the first dot.
+ * Parks the squirrel on the timeline focus line, interpolated between the
+ * chapter dots on either side and clamped to the first and last dots. Scroll
+ * direction sets the pose; 200ms without scroll returns it to a hanging idle.
+ * Reduced motion leaves it on the first dot.
  *
  * The timeline element is the spine's parent. Reading a parent ref from this
  * layout effect is too early: React attaches that ref after child layout effects.
@@ -44,6 +47,28 @@ export function useTimelineSquirrel(spineRef: RefObject<HTMLElement | null>) {
       return rect.top + top + height / 2 - spineTop;
     };
 
+    const pawOnFocus = (rails: NodeListOf<HTMLElement>, spineTop: number) => {
+      const focus = window.innerHeight * FOCUS_LINE;
+      const dots = Array.from(rails, (rail) => {
+        const local = dotLocalY(rail, spineTop);
+        return { local, viewport: local + spineTop };
+      });
+      const firstDot = dots[0];
+      const lastDot = dots[dots.length - 1];
+      if (focus <= firstDot.viewport) return firstDot.local;
+      if (focus >= lastDot.viewport) return lastDot.local;
+
+      for (let i = 0; i < dots.length - 1; i++) {
+        const above = dots[i];
+        const below = dots[i + 1];
+        if (focus > below.viewport) continue;
+        const span = below.viewport - above.viewport;
+        const t = span > 0 ? (focus - above.viewport) / span : 0;
+        return above.local + t * (below.local - above.local);
+      }
+      return lastDot.local;
+    };
+
     const place = (followScroll: boolean) => {
       if (cancelled || !spine.isConnected) return;
       const rails = timeline.querySelectorAll<HTMLElement>("[data-rail]");
@@ -62,14 +87,7 @@ export function useTimelineSquirrel(spineRef: RefObject<HTMLElement | null>) {
 
       let paw = lo;
       if (followScroll) {
-        const gripY = Number.parseFloat(getComputedStyle(squirrel).getPropertyValue("--grip-y")) || 0.12;
-        const above = squirrel.getBoundingClientRect().height * gripY;
-        const headerBottom = Math.max(
-          document.querySelector("header")?.getBoundingClientRect().bottom ?? 0,
-          0,
-        );
-        const desired = headerBottom + above + root * 0.35 - spineRect.top;
-        paw = Math.min(Math.max(desired, lo), hi);
+        paw = Math.min(Math.max(pawOnFocus(rails, spineRect.top), lo), hi);
       }
 
       const railRect = rails[0].getBoundingClientRect();
