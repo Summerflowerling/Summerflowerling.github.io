@@ -134,7 +134,7 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
   return (
     <article className="wrap">
       <p className={styles.crumb}>
-        <Link to="/#work">← Back to the work</Link>
+        <Link to="/#work">← Back to Work</Link>
         {" · "}
         <span>{study.filename}</span>
       </p>
@@ -177,7 +177,7 @@ export function CaseStudy({ study }: { study: CaseStudyContent }) {
         {study.credit ? <Credit credit={study.credit} /> : null}
       </div>
       <p className={styles.footerLinks}>
-        <Link to="/#work">← Back to the work</Link>
+        <Link to="/#work">← Back to Work</Link>
         {" · "}
         <a href={study.liveHref} rel="noopener noreferrer">
           {study.liveLabel} ↗
