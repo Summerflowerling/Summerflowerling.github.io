@@ -82,27 +82,87 @@
 
 .squirrel[data-pose="idle"] [data-frame="idle"],
 .squirrel[data-pose="slide"] [data-frame="slide"],
-.squirrel[data-pose="climb"] [data-frame="climb"] {
+.squirrel[data-pose="climb"] [data-frame="climb"],
+.squirrel[data-pose="climb"] [data-frame="climb-foot-l"],
+.squirrel[data-pose="climb"] [data-frame="climb-foot-r"] {
   opacity: 1;
 }
 
 .squirrel[data-pose="climb"] [data-frame="climb"] {
-  transform-origin: calc(var(--grip-x) * 100%) calc(var(--grip-y) * 100%);
-  animation: climb-step 0.5s ease-in-out infinite;
+  /* Keep the haunch. Cut the whole dangling hind paw (including its
+     left outline) and every cream toe on the rope so neither stays
+     behind when the feet swap places. */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 74.4%,
+    86% 74.4%,
+    86% 81.8%,
+    100% 81.8%,
+    100% 100%,
+    58% 100%,
+    64% 83.6%,
+    33% 83.6%,
+    37% 100%,
+    0 100%
+  );
 }
 
-@keyframes climb-step {
+.squirrel[data-pose="climb"] [data-frame="climb-foot-l"],
+.squirrel[data-pose="climb"] [data-frame="climb-foot-r"] {
+  backface-visibility: hidden;
+  transform-box: border-box;
+  will-change: transform;
+}
+
+.squirrel[data-pose="climb"] [data-frame="climb-foot-l"] {
+  /* Full hanging paw. 0% stays in the source pose; 50% plants it on
+     the rope. Origin is the paw center so the cut tucks into the hip. */
+  clip-path: polygon(
+    36% 83.8%,
+    50% 83.6%,
+    62.5% 83.8%,
+    61% 87.5%,
+    57.5% 94%,
+    56% 100%,
+    44% 100%,
+    37.5% 94%,
+    35.5% 88.5%,
+    36% 85%
+  );
+  transform-origin: 48% 92%;
+  animation: climb-foot-l 0.64s ease-in-out infinite;
+}
+
+.squirrel[data-pose="climb"] [data-frame="climb-foot-r"] {
+  /* Cream toes on the rope. Same rectangle as the body notch so rest
+     has no seam; 50% hangs them down from the rump. */
+  clip-path: polygon(86% 74.4%, 100% 74.4%, 100% 81.8%, 86% 81.8%);
+  transform-origin: 92% 78%;
+  animation: climb-foot-r 0.64s ease-in-out infinite;
+}
+
+/* Opposite-phase swap: the hanging paw steps onto the rope while the
+   planted toes drop down. Body never flips or shifts. */
+@keyframes climb-foot-l {
   0%,
   100% {
-    transform: rotate(4deg) scaleY(1);
+    transform: none;
   }
 
-  36% {
-    transform: rotate(-8deg) scaleY(0.93);
+  50% {
+    transform: translate(50%, -14%) rotate(-78deg);
+  }
+}
+
+@keyframes climb-foot-r {
+  0%,
+  100% {
+    transform: none;
   }
 
-  64% {
-    transform: rotate(6deg) scaleY(1);
+  50% {
+    transform: translate(-36%, 8%) rotate(90deg);
   }
 }
 
@@ -113,7 +173,9 @@
   }
 
   .squirrel[data-pose] [data-frame="slide"],
-  .squirrel[data-pose] [data-frame="climb"] {
+  .squirrel[data-pose] [data-frame="climb"],
+  .squirrel[data-pose] [data-frame="climb-foot-l"],
+  .squirrel[data-pose] [data-frame="climb-foot-r"] {
     animation: none;
     opacity: 0;
   }
