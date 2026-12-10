@@ -43,19 +43,19 @@
 }
 
 .squirrel {
-  --grip-x: 0.6071;
-  --grip-y: 0.1182;
+  --grip-x: 0.625;
+  --grip-y: 0.097;
   position: absolute;
   left: 0;
   z-index: 3;
   top: var(--paw-y, 2.72rem);
-  width: clamp(2.7rem, 3.8vw, 3.45rem);
+  width: clamp(2.95rem, 4vw, 3.7rem);
   transform: translate(calc(var(--grip-x) * -100%), calc(var(--grip-y) * -100%));
 }
 
 @media (max-width: 50em) {
   .squirrel {
-    width: 2.45rem;
+    width: 2.55rem;
   }
 }
 
