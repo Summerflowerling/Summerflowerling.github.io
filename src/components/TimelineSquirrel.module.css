@@ -86,35 +86,26 @@
   opacity: 1;
 }
 
+/* Body stays on one side of the rope; only the hind paws step. */
 .squirrel[data-pose="climb"] .climbA {
-  animation: climb-a 0.48s steps(2, end) infinite;
+  clip-path: inset(0 0 15% 0);
 }
 
 .squirrel[data-pose="climb"] .climbB {
-  transform: scaleX(-1);
-  transform-origin: calc(var(--grip-x) * 100%) calc(var(--grip-y) * 100%);
-  animation: climb-b 0.48s steps(2, end) infinite;
+  clip-path: inset(80% 8% 0 22%);
+  transform-origin: 55% 82%;
+  backface-visibility: hidden;
+  animation: climb-legs 0.48s ease-in-out infinite;
 }
 
-@keyframes climb-a {
-  0% {
-    opacity: 1;
-  }
-
-  50%,
+@keyframes climb-legs {
+  0%,
   100% {
-    opacity: 0;
-  }
-}
-
-@keyframes climb-b {
-  0% {
-    opacity: 0;
+    transform: rotate(-16deg);
   }
 
-  50%,
-  100% {
-    opacity: 1;
+  50% {
+    transform: rotate(14deg) translateY(-8%);
   }
 }
 
