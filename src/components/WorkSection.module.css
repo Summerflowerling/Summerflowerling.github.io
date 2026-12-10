@@ -66,12 +66,33 @@
   z-index: 2;
 }
 
-:global(.motion) .chapter:global(.is-in) .rail::after {
-  background: var(--peach-deep);
-  border-color: var(--peach-deep);
-  transition:
-    background 0.35s ease,
-    border-color 0.35s ease;
+.rail::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  bottom: -36px;
+  width: 2px;
+  background: var(--sky-2);
+  transform: translateX(-50%);
+}
+
+.chapter:last-child .rail::before,
+.chapter:last-child .fill {
+  bottom: 8px;
+}
+
+.fill {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  bottom: -36px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--terracotta);
+  transform: translateX(-50%) scaleY(var(--seg, 0));
+  transform-origin: top center;
+  z-index: 1;
 }
 
 .rail::after {
@@ -79,12 +100,38 @@
   position: absolute;
   left: 50%;
   top: 10px;
+  z-index: 2;
   width: 11px;
   height: 11px;
   border: 2px solid var(--sky-deep);
   background: var(--paper);
   border-radius: 50%;
   transform: translateX(-50%);
+}
+
+:global(.motion) .chapter:global(.is-reached) .rail::after {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 5px rgba(217, 153, 133, 0.55);
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+:global(.motion) .index,
+:global(.motion) .body {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+:global(.motion) .chapter:global(.is-reached) .index,
+:global(.motion) .chapter:global(.is-reached) .body {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.55s var(--ease),
+    transform 0.55s var(--ease);
 }
 
 .body h3 {

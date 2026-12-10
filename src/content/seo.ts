@@ -11,27 +11,27 @@ export const routeSeo = {
   home: {
     title: "Yuling (Phoebe) Lin · Software Engineer",
     description:
-      "Software Engineer in Sydney. I turn first-hand problems into products, and I care most about education. I founded Linka, now in production and piloted with students. Previously BakesFriend, Auggie AI and MobileDrive.",
+      "Software Engineer in Sydney, with full working rights. I build and ship software for problems I have faced myself, and I care most about tools for teachers and students. I founded Linka, now in production and piloted with students. Previously BakesFriend, Auggie AI and MobileDrive.",
     path: "/",
     ogType: "website",
   },
   linka: {
     title: "Linka, case study · Yuling (Phoebe) Lin",
     description:
-      "A review tool I built for my own classes, now in production and piloted with students. Teachers turn a lesson into short, spaced practice. Students review on a phone, without another account.",
+      "A review tool I built for my own classes, now in production and piloted with students. Teachers turn a lesson into short, spaced practice. Students review on their phones, without creating an account.",
     path: "/linka",
     ogType: "article",
   },
   bakesfriend: {
     title: "BakesFriend, case study · Yuling (Phoebe) Lin",
     description:
-      "I built BakesFriend after trying to remake a gluten-free banana cake from texture alone. It adjusts a recipe to diet, sweetness, texture and portion, with a checked model pipeline and a 49-case evaluation harness.",
+      "I built BakesFriend after trying to remake a gluten-free banana cake from texture alone. Bakers set their diet, sugar type, sweetness, texture and portion size, and get a recipe made for them. A 49-case evaluation harness checks the model pipeline.",
     path: "/bakesfriend",
     ogType: "article",
   },
   notFound: {
     title: "Page not found · Yuling (Phoebe) Lin",
-    description: "That page is not on this site. Back to Yuling (Phoebe) Lin’s portfolio.",
+    description: "There’s no page at that address. This is Yuling (Phoebe) Lin’s portfolio.",
     path: "",
     ogType: "website",
   },
