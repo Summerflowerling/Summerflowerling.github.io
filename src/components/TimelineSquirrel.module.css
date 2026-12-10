@@ -82,27 +82,53 @@
 
 .squirrel[data-pose="idle"] [data-frame="idle"],
 .squirrel[data-pose="slide"] [data-frame="slide"],
-.squirrel[data-pose="climb"] [data-frame="climb"] {
+.squirrel[data-pose="climb"] [data-frame="climb"],
+.squirrel[data-pose="climb"] [data-frame="climb-foot-l"],
+.squirrel[data-pose="climb"] [data-frame="climb-foot-r"] {
   opacity: 1;
 }
 
 .squirrel[data-pose="climb"] [data-frame="climb"] {
-  transform-origin: calc(var(--grip-x) * 100%) calc(var(--grip-y) * 100%);
-  animation: climb-step 0.5s ease-in-out infinite;
+  /* Keep the rump; cut only the hind-paw notch. */
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 70% 84%, 66% 100%, 32% 100%, 28% 84%, 0 84%);
 }
 
-@keyframes climb-step {
+.squirrel[data-pose="climb"] [data-frame="climb-foot-l"],
+.squirrel[data-pose="climb"] [data-frame="climb-foot-r"] {
+  backface-visibility: hidden;
+}
+
+.squirrel[data-pose="climb"] [data-frame="climb-foot-l"] {
+  clip-path: polygon(36% 84%, 54% 84%, 54% 100%, 36% 100%);
+  transform-origin: 45% 84%;
+  animation: climb-foot-l 0.56s ease-in-out infinite;
+}
+
+.squirrel[data-pose="climb"] [data-frame="climb-foot-r"] {
+  clip-path: polygon(54% 82%, 68% 82%, 68% 97%, 54% 97%);
+  transform-origin: 61% 83%;
+  animation: climb-foot-r 0.56s ease-in-out infinite;
+}
+
+@keyframes climb-foot-l {
   0%,
   100% {
-    transform: rotate(4deg) scaleY(1);
+    transform: rotate(-18deg) translate(1%, -12%);
   }
 
-  36% {
-    transform: rotate(-8deg) scaleY(0.93);
+  50% {
+    transform: rotate(6deg) translate(-4%, 2%);
+  }
+}
+
+@keyframes climb-foot-r {
+  0%,
+  100% {
+    transform: rotate(8deg) translate(8%, 2%);
   }
 
-  64% {
-    transform: rotate(6deg) scaleY(1);
+  50% {
+    transform: rotate(-18deg) translate(-2%, -12%);
   }
 }
 
@@ -113,7 +139,9 @@
   }
 
   .squirrel[data-pose] [data-frame="slide"],
-  .squirrel[data-pose] [data-frame="climb"] {
+  .squirrel[data-pose] [data-frame="climb"],
+  .squirrel[data-pose] [data-frame="climb-foot-l"],
+  .squirrel[data-pose] [data-frame="climb-foot-r"] {
     animation: none;
     opacity: 0;
   }

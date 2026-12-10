@@ -10,6 +10,8 @@ const FRAMES = [
   { src: idleSrc, frame: "idle", width: 73, height: 168 },
   { src: slideSrc, frame: "slide", width: 76, height: 168 },
   { src: climbSrc, frame: "climb", width: 77, height: 168 },
+  { src: climbSrc, frame: "climb-foot-l", width: 77, height: 168 },
+  { src: climbSrc, frame: "climb-foot-r", width: 77, height: 168 },
 ] as const;
 
 function SquirrelMark() {
