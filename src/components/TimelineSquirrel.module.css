@@ -46,13 +46,18 @@
   --grip-x: 0.3264;
   --grip-y: 0.1866;
   position: absolute;
+  top: 0;
   left: 0;
   z-index: 3;
-  top: var(--paw-y, 2.72rem);
   height: clamp(2.4rem, 5vw, 4.5rem);
   aspect-ratio: 73 / 168;
   width: auto;
-  transform: translate(calc(var(--grip-x) * -100%), calc(var(--grip-y) * -100%));
+  will-change: transform;
+  transform: translate3d(
+    calc(var(--grip-x) * -100%),
+    calc(var(--paw-y, 2.72rem) - var(--grip-y) * 100%),
+    0
+  );
 }
 
 .squirrel[data-pose="slide"] {
@@ -65,69 +70,51 @@
   aspect-ratio: 77 / 168;
 }
 
-.pose {
+.frame {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: fill;
   opacity: 0;
+  transition: opacity 120ms linear;
 }
 
-.squirrel[data-pose="idle"] .idle {
+.squirrel[data-pose="idle"] [data-frame="idle"],
+.squirrel[data-pose="slide"] [data-frame="slide"],
+.squirrel[data-pose="climb"] [data-frame="climb"] {
   opacity: 1;
 }
 
-.squirrel[data-pose="slide"] .slide {
-  opacity: 1;
-}
-
-.squirrel[data-pose="climb"] .climb {
-  opacity: 1;
-}
-
-.squirrel[data-pose="climb"] .climbA {
-  animation: climb-a 0.48s steps(2, end) infinite;
-}
-
-.squirrel[data-pose="climb"] .climbB {
-  transform: scaleX(-1);
+.squirrel[data-pose="climb"] [data-frame="climb"] {
   transform-origin: calc(var(--grip-x) * 100%) calc(var(--grip-y) * 100%);
-  animation: climb-b 0.48s steps(2, end) infinite;
+  animation: climb-bob 0.45s ease-in-out infinite;
 }
 
-@keyframes climb-a {
-  0% {
-    opacity: 1;
-  }
-
-  50%,
+@keyframes climb-bob {
+  0%,
   100% {
-    opacity: 0;
-  }
-}
-
-@keyframes climb-b {
-  0% {
-    opacity: 0;
+    transform: translateY(0) rotate(-3deg);
   }
 
-  50%,
-  100% {
-    opacity: 1;
+  50% {
+    transform: translateY(-0.2rem) rotate(3deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .squirrel[data-pose="slide"] .slide,
-  .squirrel[data-pose="climb"] .climb,
-  .squirrel[data-pose="climb"] .climbA,
-  .squirrel[data-pose="climb"] .climbB {
+  .frame {
+    transition: none;
+    animation: none;
+  }
+
+  .squirrel[data-pose] [data-frame="slide"],
+  .squirrel[data-pose] [data-frame="climb"] {
     animation: none;
     opacity: 0;
   }
 
-  .squirrel[data-pose] .idle {
+  .squirrel[data-pose] [data-frame="idle"] {
     animation: none;
     opacity: 1;
   }
