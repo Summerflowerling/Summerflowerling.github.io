@@ -84,36 +84,28 @@
 
 .squirrel[data-pose="climb"] .climb {
   opacity: 1;
+  transform-origin: calc(var(--grip-x) * 100%) calc(var(--grip-y) * 100%);
+  animation: climb-step 0.5s ease-in-out infinite;
 }
 
-/* Body stays on one side of the rope; only the hind paws step. */
-.squirrel[data-pose="climb"] .climbA {
-  clip-path: inset(0 0 15% 0);
-}
-
-.squirrel[data-pose="climb"] .climbB {
-  clip-path: inset(80% 8% 0 22%);
-  transform-origin: 55% 82%;
-  backface-visibility: hidden;
-  animation: climb-legs 0.48s ease-in-out infinite;
-}
-
-@keyframes climb-legs {
+@keyframes climb-step {
   0%,
   100% {
-    transform: rotate(-16deg);
+    transform: rotate(4deg) scaleY(1);
   }
 
-  50% {
-    transform: rotate(14deg) translateY(-8%);
+  36% {
+    transform: rotate(-8deg) scaleY(0.93);
+  }
+
+  64% {
+    transform: rotate(6deg) scaleY(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .squirrel[data-pose="slide"] .slide,
-  .squirrel[data-pose="climb"] .climb,
-  .squirrel[data-pose="climb"] .climbA,
-  .squirrel[data-pose="climb"] .climbB {
+  .squirrel[data-pose="climb"] .climb {
     animation: none;
     opacity: 0;
   }

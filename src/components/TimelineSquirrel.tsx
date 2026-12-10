@@ -9,8 +9,7 @@ import styles from "./TimelineSquirrel.module.css";
 const FRAMES = [
   { src: idleSrc, pose: "idle", width: 73, height: 168 },
   { src: slideSrc, pose: "slide", width: 76, height: 168 },
-  { src: climbSrc, pose: "climbA", width: 77, height: 168 },
-  { src: climbSrc, pose: "climbB", width: 77, height: 168 },
+  { src: climbSrc, pose: "climb", width: 77, height: 168 },
 ] as const;
 
 function SquirrelMark() {
@@ -19,13 +18,7 @@ function SquirrelMark() {
       {FRAMES.map((frame) => (
         <img
           key={frame.pose}
-          className={[
-            styles.pose,
-            frame.pose === "climbA" || frame.pose === "climbB" ? styles.climb : "",
-            styles[frame.pose],
-          ]
-            .filter(Boolean)
-            .join(" ")}
+          className={[styles.pose, styles[frame.pose]].join(" ")}
           src={frame.src}
           alt=""
           width={frame.width}
